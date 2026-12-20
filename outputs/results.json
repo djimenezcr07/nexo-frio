@@ -1,0 +1,725 @@
+{
+  "dataset": {
+    "seed": 731,
+    "readings": 438000,
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "days": 365,
+    "lots": 36500,
+    "rejections": 3421
+  },
+  "models": [
+    {
+      "id": "rule",
+      "name": "Peak deviation",
+      "ap": 0.21296298376774758,
+      "auc": 0.66401491927243,
+      "brier": null,
+      "inspections": 948,
+      "caught": 207,
+      "recall": 0.22747252747252747,
+      "precision": 0.21835443037974683,
+      "cost_crc": 149654680,
+      "savings_crc": 0
+    },
+    {
+      "id": "logistic",
+      "name": "Logistic regression",
+      "ap": 0.44876488355196087,
+      "auc": 0.8032346051659356,
+      "brier": 0.08145644069021728,
+      "inspections": 948,
+      "caught": 373,
+      "recall": 0.4098901098901099,
+      "precision": 0.39345991561181437,
+      "cost_crc": 121518755,
+      "savings_crc": 28135925
+    },
+    {
+      "id": "boost",
+      "name": "Histogram gradient boosting",
+      "ap": 0.47575508060524013,
+      "auc": 0.808874451728529,
+      "brier": 0.07860403505111366,
+      "inspections": 948,
+      "caught": 406,
+      "recall": 0.4461538461538462,
+      "precision": 0.4282700421940928,
+      "cost_crc": 118977710,
+      "savings_crc": 30676970
+    }
+  ],
+  "slices": [
+    {
+      "hub": "Alajuela",
+      "lots": 2691,
+      "rejections": 330,
+      "caught": 143,
+      "rule_caught": 76,
+      "cost_crc": 42089645,
+      "rule_cost_crc": 51926120,
+      "savings_crc": 9836475,
+      "recall": 0.43333333333333335,
+      "rule_recall": 0.23030303030303031
+    },
+    {
+      "hub": "Cartago",
+      "lots": 2081,
+      "rejections": 257,
+      "caught": 128,
+      "rule_caught": 61,
+      "cost_crc": 33379080,
+      "rule_cost_crc": 43673210,
+      "savings_crc": 10294130,
+      "recall": 0.4980544747081712,
+      "rule_recall": 0.23735408560311283
+    },
+    {
+      "hub": "Heredia",
+      "lots": 3128,
+      "rejections": 323,
+      "caught": 135,
+      "rule_caught": 70,
+      "cost_crc": 43508985,
+      "rule_cost_crc": 54055350,
+      "savings_crc": 10546365,
+      "recall": 0.4179566563467492,
+      "rule_recall": 0.21671826625386997
+    }
+  ],
+  "sensitivity": [
+    {
+      "recovery": 0.25,
+      "inspection_crc": 2000,
+      "cost_crc": 151984350,
+      "rule_cost_crc": 163199800,
+      "savings_crc": 11215450
+    },
+    {
+      "recovery": 0.25,
+      "inspection_crc": 4000,
+      "cost_crc": 153880350,
+      "rule_cost_crc": 165095800,
+      "savings_crc": 11215450
+    },
+    {
+      "recovery": 0.25,
+      "inspection_crc": 8000,
+      "cost_crc": 157672350,
+      "rule_cost_crc": 168887800,
+      "savings_crc": 11215450
+    },
+    {
+      "recovery": 0.45,
+      "inspection_crc": 2000,
+      "cost_crc": 134533030,
+      "rule_cost_crc": 155479240,
+      "savings_crc": 20946210
+    },
+    {
+      "recovery": 0.45,
+      "inspection_crc": 4000,
+      "cost_crc": 136429030,
+      "rule_cost_crc": 157375240,
+      "savings_crc": 20946210
+    },
+    {
+      "recovery": 0.45,
+      "inspection_crc": 8000,
+      "cost_crc": 140221030,
+      "rule_cost_crc": 161167240,
+      "savings_crc": 20946210
+    },
+    {
+      "recovery": 0.65,
+      "inspection_crc": 2000,
+      "cost_crc": 117081710,
+      "rule_cost_crc": 147758680,
+      "savings_crc": 30676970
+    },
+    {
+      "recovery": 0.65,
+      "inspection_crc": 4000,
+      "cost_crc": 118977710,
+      "rule_cost_crc": 149654680,
+      "savings_crc": 30676970
+    },
+    {
+      "recovery": 0.65,
+      "inspection_crc": 8000,
+      "cost_crc": 122769710,
+      "rule_cost_crc": 153446680,
+      "savings_crc": 30676970
+    },
+    {
+      "recovery": 0.85,
+      "inspection_crc": 2000,
+      "cost_crc": 99630390,
+      "rule_cost_crc": 140038120,
+      "savings_crc": 40407730
+    },
+    {
+      "recovery": 0.85,
+      "inspection_crc": 4000,
+      "cost_crc": 101526390,
+      "rule_cost_crc": 141934120,
+      "savings_crc": 40407730
+    },
+    {
+      "recovery": 0.85,
+      "inspection_crc": 8000,
+      "cost_crc": 105318390,
+      "rule_cost_crc": 145726120,
+      "savings_crc": 40407730
+    }
+  ],
+  "capacity": [
+    {
+      "k": 1,
+      "caught": 44,
+      "recall": 0.04835164835164835,
+      "cost_crc": 163403525,
+      "rule_cost_crc": 168928355,
+      "savings_crc": 5524830
+    },
+    {
+      "k": 2,
+      "caught": 87,
+      "recall": 0.0956043956043956,
+      "cost_crc": 156360940,
+      "rule_cost_crc": 166691545,
+      "savings_crc": 10330605
+    },
+    {
+      "k": 3,
+      "caught": 126,
+      "recall": 0.13846153846153847,
+      "cost_crc": 151141930,
+      "rule_cost_crc": 165337955,
+      "savings_crc": 14196025
+    },
+    {
+      "k": 4,
+      "caught": 162,
+      "recall": 0.17802197802197803,
+      "cost_crc": 146086850,
+      "rule_cost_crc": 163699210,
+      "savings_crc": 17612360
+    },
+    {
+      "k": 5,
+      "caught": 200,
+      "recall": 0.21978021978021978,
+      "cost_crc": 141544100,
+      "rule_cost_crc": 162117535,
+      "savings_crc": 20573435
+    },
+    {
+      "k": 6,
+      "caught": 232,
+      "recall": 0.2549450549450549,
+      "cost_crc": 137349165,
+      "rule_cost_crc": 159909520,
+      "savings_crc": 22560355
+    },
+    {
+      "k": 7,
+      "caught": 266,
+      "recall": 0.2923076923076923,
+      "cost_crc": 133698670,
+      "rule_cost_crc": 158261870,
+      "savings_crc": 24563200
+    },
+    {
+      "k": 8,
+      "caught": 297,
+      "recall": 0.3263736263736264,
+      "cost_crc": 129894190,
+      "rule_cost_crc": 156484675,
+      "savings_crc": 26590485
+    },
+    {
+      "k": 9,
+      "caught": 326,
+      "recall": 0.35824175824175825,
+      "cost_crc": 126734055,
+      "rule_cost_crc": 154681350,
+      "savings_crc": 27947295
+    },
+    {
+      "k": 10,
+      "caught": 346,
+      "recall": 0.3802197802197802,
+      "cost_crc": 124862870,
+      "rule_cost_crc": 153097790,
+      "savings_crc": 28234920
+    },
+    {
+      "k": 11,
+      "caught": 373,
+      "recall": 0.4098901098901099,
+      "cost_crc": 122275450,
+      "rule_cost_crc": 151534510,
+      "savings_crc": 29259060
+    },
+    {
+      "k": 12,
+      "caught": 406,
+      "recall": 0.4461538461538462,
+      "cost_crc": 118977710,
+      "rule_cost_crc": 149654680,
+      "savings_crc": 30676970
+    },
+    {
+      "k": 13,
+      "caught": 424,
+      "recall": 0.46593406593406594,
+      "cost_crc": 117296975,
+      "rule_cost_crc": 147583880,
+      "savings_crc": 30286905
+    },
+    {
+      "k": 14,
+      "caught": 444,
+      "recall": 0.4879120879120879,
+      "cost_crc": 115344735,
+      "rule_cost_crc": 145619745,
+      "savings_crc": 30275010
+    },
+    {
+      "k": 15,
+      "caught": 462,
+      "recall": 0.5076923076923077,
+      "cost_crc": 113559935,
+      "rule_cost_crc": 143761105,
+      "savings_crc": 30201170
+    },
+    {
+      "k": 16,
+      "caught": 484,
+      "recall": 0.5318681318681319,
+      "cost_crc": 111420170,
+      "rule_cost_crc": 141434855,
+      "savings_crc": 30014685
+    },
+    {
+      "k": 17,
+      "caught": 502,
+      "recall": 0.5516483516483517,
+      "cost_crc": 109779085,
+      "rule_cost_crc": 140130405,
+      "savings_crc": 30351320
+    },
+    {
+      "k": 18,
+      "caught": 519,
+      "recall": 0.5703296703296703,
+      "cost_crc": 108315580,
+      "rule_cost_crc": 137831390,
+      "savings_crc": 29515810
+    },
+    {
+      "k": 19,
+      "caught": 534,
+      "recall": 0.5868131868131868,
+      "cost_crc": 107395800,
+      "rule_cost_crc": 136135705,
+      "savings_crc": 28739905
+    },
+    {
+      "k": 20,
+      "caught": 549,
+      "recall": 0.6032967032967033,
+      "cost_crc": 106325155,
+      "rule_cost_crc": 134271475,
+      "savings_crc": 27946320
+    },
+    {
+      "k": 21,
+      "caught": 567,
+      "recall": 0.6230769230769231,
+      "cost_crc": 104487965,
+      "rule_cost_crc": 131867420,
+      "savings_crc": 27379455
+    },
+    {
+      "k": 22,
+      "caught": 582,
+      "recall": 0.6395604395604395,
+      "cost_crc": 103009510,
+      "rule_cost_crc": 130102120,
+      "savings_crc": 27092610
+    },
+    {
+      "k": 23,
+      "caught": 590,
+      "recall": 0.6483516483516484,
+      "cost_crc": 102289345,
+      "rule_cost_crc": 129073920,
+      "savings_crc": 26784575
+    },
+    {
+      "k": 24,
+      "caught": 599,
+      "recall": 0.6582417582417582,
+      "cost_crc": 101307620,
+      "rule_cost_crc": 127922220,
+      "savings_crc": 26614600
+    },
+    {
+      "k": 25,
+      "caught": 610,
+      "recall": 0.6703296703296703,
+      "cost_crc": 100437435,
+      "rule_cost_crc": 126748420,
+      "savings_crc": 26310985
+    },
+    {
+      "k": 26,
+      "caught": 619,
+      "recall": 0.6802197802197802,
+      "cost_crc": 100033300,
+      "rule_cost_crc": 126101315,
+      "savings_crc": 26068015
+    },
+    {
+      "k": 27,
+      "caught": 627,
+      "recall": 0.689010989010989,
+      "cost_crc": 99275695,
+      "rule_cost_crc": 125009545,
+      "savings_crc": 25733850
+    },
+    {
+      "k": 28,
+      "caught": 632,
+      "recall": 0.6945054945054945,
+      "cost_crc": 98848615,
+      "rule_cost_crc": 123766845,
+      "savings_crc": 24918230
+    },
+    {
+      "k": 29,
+      "caught": 639,
+      "recall": 0.7021978021978021,
+      "cost_crc": 98321305,
+      "rule_cost_crc": 123049670,
+      "savings_crc": 24728365
+    },
+    {
+      "k": 30,
+      "caught": 645,
+      "recall": 0.7087912087912088,
+      "cost_crc": 97716775,
+      "rule_cost_crc": 122121505,
+      "savings_crc": 24404730
+    }
+  ],
+  "split": {
+    "train": {
+      "start": "2025-01-01",
+      "end": "2025-08-08",
+      "days": 220,
+      "lots": 22000,
+      "rejections": 2003
+    },
+    "calibration": {
+      "start": "2025-08-12",
+      "end": "2025-10-10",
+      "days": 60,
+      "lots": 6000,
+      "rejections": 466
+    },
+    "test": {
+      "start": "2025-10-14",
+      "end": "2025-12-31",
+      "days": 79,
+      "lots": 7900,
+      "rejections": 910
+    }
+  },
+  "policy": {
+    "capacity": 12,
+    "inspection_crc": 4000,
+    "recovery": 0.65,
+    "fixed_daily_crc": 12000,
+    "ci_crc": [
+      25984626,
+      35724093
+    ],
+    "uninspected_loss_crc": 170954500,
+    "bootstrap_reps": 2000,
+    "block_days": 7
+  },
+  "limitations": [
+    "Generated outcomes, prices and costs. Results are not forecasts or measured ROI.",
+    "All outcomes are observed; selective inspection could hide labels in real data.",
+    "Fixed recovery fraction, equal review effort, pooled staff and one daily batch.",
+    "Intervals condition on one fitted model, one simulated year and fixed assumptions.",
+    "Commercial quality only. Never substitute this ranking for required controls."
+  ],
+  "calibration": [
+    {
+      "model": "logistic",
+      "decile": 1,
+      "lots": 790,
+      "predicted": 0.016148212512882867,
+      "observed": 0.03164556962025317
+    },
+    {
+      "model": "logistic",
+      "decile": 2,
+      "lots": 790,
+      "predicted": 0.022774382482527285,
+      "observed": 0.03291139240506329
+    },
+    {
+      "model": "logistic",
+      "decile": 3,
+      "lots": 790,
+      "predicted": 0.02844917994193837,
+      "observed": 0.039240506329113925
+    },
+    {
+      "model": "logistic",
+      "decile": 4,
+      "lots": 790,
+      "predicted": 0.035136567904512396,
+      "observed": 0.039240506329113925
+    },
+    {
+      "model": "logistic",
+      "decile": 5,
+      "lots": 790,
+      "predicted": 0.04326854942671582,
+      "observed": 0.02911392405063291
+    },
+    {
+      "model": "logistic",
+      "decile": 6,
+      "lots": 790,
+      "predicted": 0.054066414082171145,
+      "observed": 0.056962025316455694
+    },
+    {
+      "model": "logistic",
+      "decile": 7,
+      "lots": 790,
+      "predicted": 0.07134226849875343,
+      "observed": 0.09620253164556962
+    },
+    {
+      "model": "logistic",
+      "decile": 8,
+      "lots": 790,
+      "predicted": 0.10651955192201201,
+      "observed": 0.11139240506329114
+    },
+    {
+      "model": "logistic",
+      "decile": 9,
+      "lots": 790,
+      "predicted": 0.19245946519059223,
+      "observed": 0.21265822784810126
+    },
+    {
+      "model": "logistic",
+      "decile": 10,
+      "lots": 790,
+      "predicted": 0.43006196669261004,
+      "observed": 0.5025316455696203
+    },
+    {
+      "model": "boost",
+      "decile": 1,
+      "lots": 790,
+      "predicted": 0.019317614097900383,
+      "observed": 0.024050632911392405
+    },
+    {
+      "model": "boost",
+      "decile": 2,
+      "lots": 790,
+      "predicted": 0.023921706495657287,
+      "observed": 0.03164556962025317
+    },
+    {
+      "model": "boost",
+      "decile": 3,
+      "lots": 790,
+      "predicted": 0.02790034440428526,
+      "observed": 0.04556962025316456
+    },
+    {
+      "model": "boost",
+      "decile": 4,
+      "lots": 790,
+      "predicted": 0.033064371601105015,
+      "observed": 0.043037974683544304
+    },
+    {
+      "model": "boost",
+      "decile": 5,
+      "lots": 790,
+      "predicted": 0.04059506475983207,
+      "observed": 0.043037974683544304
+    },
+    {
+      "model": "boost",
+      "decile": 6,
+      "lots": 790,
+      "predicted": 0.04983611165959926,
+      "observed": 0.06329113924050633
+    },
+    {
+      "model": "boost",
+      "decile": 7,
+      "lots": 790,
+      "predicted": 0.06263997470315374,
+      "observed": 0.06835443037974684
+    },
+    {
+      "model": "boost",
+      "decile": 8,
+      "lots": 790,
+      "predicted": 0.08920455042782731,
+      "observed": 0.08860759493670886
+    },
+    {
+      "model": "boost",
+      "decile": 9,
+      "lots": 790,
+      "predicted": 0.18201768002731003,
+      "observed": 0.21518987341772153
+    },
+    {
+      "model": "boost",
+      "decile": 10,
+      "lots": 790,
+      "predicted": 0.46280109332547836,
+      "observed": 0.529113924050633
+    }
+  ],
+  "ablation": [
+    {
+      "model": "logistic",
+      "ranking": "risk",
+      "inspections": 948,
+      "caught": 406,
+      "cost_crc": 126141100,
+      "savings_crc": 23513580
+    },
+    {
+      "model": "logistic",
+      "ranking": "value",
+      "inspections": 948,
+      "caught": 373,
+      "cost_crc": 121518755,
+      "savings_crc": 28135925
+    },
+    {
+      "model": "boost",
+      "ranking": "risk",
+      "inspections": 948,
+      "caught": 434,
+      "cost_crc": 123586730,
+      "savings_crc": 26067950
+    },
+    {
+      "model": "boost",
+      "ranking": "value",
+      "inspections": 948,
+      "caught": 406,
+      "cost_crc": 118977710,
+      "savings_crc": 30676970
+    }
+  ],
+  "economics": {
+    "break_even_daily_overhead_crc": 400316,
+    "break_even_recovery": 0.01948460346365542,
+    "savings_vs_logistic_crc": 2541045,
+    "ci_vs_logistic_crc": [
+      504093,
+      4581436
+    ]
+  },
+  "shift": [
+    {
+      "feature": "travel_min",
+      "train_mean": 225.2250909090909,
+      "calibration_mean": 221.93983333333333,
+      "test_mean": 230.84,
+      "standardized_shift": 0.0756281899739702
+    },
+    {
+      "feature": "delay_min",
+      "train_mean": 18.420045454545455,
+      "calibration_mean": 15.55,
+      "test_mean": 22.74,
+      "standardized_shift": 0.24436700359325478
+    },
+    {
+      "feature": "damaged",
+      "train_mean": 0.0829090909090909,
+      "calibration_mean": 0.0915,
+      "test_mean": 0.10924050632911392,
+      "standardized_shift": 0.09549198783166113
+    },
+    {
+      "feature": "peak",
+      "train_mean": 1.1966277272727273,
+      "calibration_mean": 1.0669233333333332,
+      "test_mean": 1.2280430379746836,
+      "standardized_shift": 0.02371136887923882
+    },
+    {
+      "feature": "avg_delta",
+      "train_mean": 0.3814056818181818,
+      "calibration_mean": 0.24269694444444448,
+      "test_mean": 0.39780770042194097,
+      "standardized_shift": 0.019708863080102453
+    },
+    {
+      "feature": "span",
+      "train_mean": 1.4865968181818183,
+      "calibration_mean": 1.4989416666666666,
+      "test_mean": 1.5080936708860757,
+      "standardized_shift": 0.01913227895865454
+    },
+    {
+      "feature": "elevated",
+      "train_mean": 1.1336363636363636,
+      "calibration_mean": 1.005,
+      "test_mean": 1.1713924050632911,
+      "standardized_shift": 0.01612182259590421
+    },
+    {
+      "feature": "trend",
+      "train_mean": 0.08188387012987013,
+      "calibration_mean": 0.0797715238095238,
+      "test_mean": 0.09392618444846293,
+      "standardized_shift": 0.015890675187045362
+    },
+    {
+      "feature": "burden",
+      "train_mean": 34.54806363636363,
+      "calibration_mean": 29.777558333333335,
+      "test_mean": 35.10832278481013,
+      "standardized_shift": 0.014442558452870562
+    },
+    {
+      "feature": "value_crc",
+      "train_mean": 185339.70454545456,
+      "calibration_mean": 185732.16666666666,
+      "test_mean": 185895.06329113923,
+      "standardized_shift": 0.006247264014453359
+    },
+    {
+      "feature": "rejected",
+      "train_mean": 0.09104545454545454,
+      "calibration_mean": 0.07766666666666666,
+      "test_mean": 0.11518987341772152,
+      "standardized_shift": 0.08392986794153036
+    }
+  ]
+}

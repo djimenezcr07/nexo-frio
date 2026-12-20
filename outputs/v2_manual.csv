@@ -1,0 +1,4 @@
+lot,day,hub,readings,code,reason
+44401,2026-03-24,Heredia,11,missing,Faltan una o más lecturas de las doce requeridas.
+44402,2026-03-24,Heredia,13,duplicate,Dos o más lecturas tienen el mismo minuto.
+44403,2026-03-24,Alajuela,12,off_grid,Lectura fuera de la ventana o del intervalo de cinco minutos.

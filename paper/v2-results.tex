@@ -1,0 +1,23 @@
+\begin{table}[!t]
+\caption{Two Synthetic Periods, Equal Daily Capacity}
+\label{tab:v2}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Reference period} & \multicolumn{2}{c}{Shifted period} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Policy & Hits & Cost & Hits & Cost \\
+\midrule
+Peak deviation & 207 & 149.65 & 317 & 185.26 \\
+Exposure and value & 227 & 137.61 & 328 & 166.43 \\
+Logistic by value & 373 & 121.52 & 466 & 153.34 \\
+Boosted by value & 406 & 118.98 & 496 & 149.35 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\columnwidth}\footnotesize
+Hits are eventual rejections selected for inspection. Each policy uses 948 reviews in the reference period and 948 in the shifted period. There are 910 and 1,151 total rejections, respectively. Costs in millions of CRC are simulated.
+\end{minipage}
+\end{table}
+
+Boosted value ranking costs CRC 18.63 million below the stronger hand rule in the reference period and CRC 17.07 million below it in the shifted period. This comparison uses the same accounting assumptions. Since both environments are generated and may share modeling choices, neither result estimates out-of-sample performance on a real cold chain. Mean predicted risk is 9.91\% versus 11.52\% observed in the reference period, and 12.10\% versus 14.57\% in the shifted period. Useful prioritization does not guarantee accurate absolute probabilities. In the separate intake demonstration, 97 of 100 lots remain eligible and 3 are routed for manual review.

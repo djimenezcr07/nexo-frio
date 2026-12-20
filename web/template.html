@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#092831">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Nexo Frío · Control de calidad</title>
+<!-- DM Sans · @@LICENSE@@ -->
+<style>@@CSS@@</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header>
+  <div class="brand"><svg width="36" height="40" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2 3 11v18l15 9 15-9V11L18 2Zm0 10v16M11 16l14 8m0-8-14 8"/></svg>Nexo Frío</div>
+  <span class="navLabel">Panel de análisis</span>
+  <nav aria-label="Vistas del análisis">
+    <a href="#resumen" aria-current="page"><svg><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Resumen</a>
+    <a href="#cola"><svg><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4"/></svg>Lotes</a>
+    <a href="#escenarios"><svg><path d="M2 7h4m6 0h10M2 17h10m6 0h4"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Escenarios</a>
+    <a href="#calidad"><svg><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg>Calidad</a>
+    <a href="#modelos"><svg><path d="M3 3v18h18M7 16v-5m6 5V5m6 11V8"/></svg>Modelos</a>
+  </nav>
+  <div class="utilities">
+    <button id="help"><svg><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3v.1"/></svg>Guía<span> rápida</span></button>
+    <button id="print" aria-label="Imprimir vista"><svg><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zm11-3h1"/></svg><span>Imprimir vista</span></button>
+  </div>
+  <div class="company">VerduNexo Distribución<small>Costa Rica · Caso ficticio</small></div>
+</header>
+<noscript>Activá JavaScript en un navegador para explorar la simulación sin conexión.</noscript>
+<main id="main" tabindex="-1">
+  <div class="line intro"><div class="badge"><i></i>Simulación · Datos sintéticos</div><span class="location">VerduNexo Distribución · Costa Rica</span></div>
+  <div id="switchbar" class="line">
+    <div><h1 id="pageTitle"></h1><small id="period"></small></div>
+    <label id="periodLabel">Período de prueba<select id="periodChoice"><option value="reference">Base · 2025</option><option value="shift">Estrés · 2026</option></select></label>
+  </div>
+  <p id="shiftNote" class="notice" hidden>Estrés simulado: más retrasos en Alajuela, más calor en Cartago y mayor sensibilidad al calor en toda la red. Se usa el modelo de 2025 sin volver a entrenarlo.</p>
+  <section id="resumen" aria-label="Resumen de resultados">
+    <div class="hero">
+      <figure class="cold-chain"><img src="@@cold-chain@@" alt="Muelle refrigerado con cajas de productos frescos"><figcaption>Ilustración con IA</figcaption></figure>
+      <div class="heroText">
+        <div class="kicker" id="heroLabel"></div>
+        <div class="headline"><strong id="saving"></strong><span id="relative"></span></div>
+        <p id="decision"></p>
+        <a class="action primary" href="#cola">Ver lotes prioritarios <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid summaryGrid">
+      <article>
+        <div class="line"><h2>Diferencia de costo</h2><div class="toggle" id="mode"><button aria-pressed="true" data-mode="total">Acumulada</button><button aria-pressed="false" data-mode="day">Diaria</button></div></div>
+        <p class="small" id="seriesUnit"></p>
+        <div id="trend" class="plot" tabindex="0" role="slider" aria-label="Día de prueba" aria-describedby="tip" aria-valuemin="1"></div>
+        <div class="line"><strong id="readout"></strong><small id="tip">Deslizá o usá ← → para explorar.</small></div>
+      </article>
+      <article>
+        <h2>¿Qué método conviene?</h2><p class="small">Compará el modelo con otra alternativa.</p>
+        <label class="choice">Referencia<select id="against"><option value="thermal_value">Exposición × valor</option><option value="peak">Pico de temperatura</option><option value="logistic">Regresión logística</option></select></label>
+        <div id="policies"></div><small id="methodHint"></small>
+      </article>
+    </div>
+    <details><summary>¿Cómo se calcula la diferencia?</summary><p id="explain"></p><p id="ci"></p></details>
+    <div class="grid" id="hubsPanel">
+      <article>
+        <h2>Detección por centro</h2>
+        <p class="small">Período base · Rechazos priorizados de cada centro.</p>
+        <div class="legend"><span>Modelo</span><span class="gray">Regla del pico</span></div>
+        <div id="hubs"></div>
+        <small>Los tres centros comparten el cupo diario.</small>
+      </article>
+      <article><h2>El precio de priorizar solo por riesgo</h2><p id="objective"></p><div id="objectiveStats" class="stats"></div><p class="small">El beneficio esperado combina probabilidad y valor del lote. Este ejemplo usa el mismo modelo y el mismo cupo en ambos casos.</p><a href="#modelos" class="link">Explorar los modelos →</a></article>
+    </div>
+  </section>
+  <section id="escenarios" hidden aria-label="Comparación de escenarios">
+    <p class="description">Mové el cupo y cambiá los costos para probar tu presupuesto. Estos cambios no modifican la cola de lotes ni el resumen.</p>
+    <div class="grid">
+      <article>
+        <h2>Presupuesto de revisiones</h2><p id="capHelp" class="small"></p>
+        <div class="controls"><label for="cap">Cupos diarios</label><select id="cap"></select></div>
+        <input id="slider" type="range" min="1" max="30" aria-label="Ajustar cupos diarios">
+        <div id="capStats" class="stats" aria-live="polite"></div>
+        <h3>Diferencia según el cupo</h3>
+        <div id="capPlot" class="plot"></div>
+        <small id="tradeoff" aria-live="polite"></small>
+      </article>
+      <article>
+        <h2>Supuestos económicos</h2><p class="small" id="sensHelp"></p>
+        <div class="controls"><label for="recovery">Valor recuperable</label><select id="recovery"></select></div>
+        <div class="controls"><label for="fee">Costo por revisión</label><select id="fee"></select></div>
+        <div class="result" aria-live="polite"><span class="kicker" id="whatLabel"></span><strong id="whatIf"></strong><small id="whatDelta"></small></div>
+        <p id="feeNote"></p><button id="reset" class="action">Restablecer supuestos</button>
+      </article>
+    </div>
+  </section>
+  <section id="cola" hidden aria-label="Cola de inspección">
+    <p id="rankNote" class="description"></p>
+    <article>
+      <div class="toolbar">
+        <label>Buscar lote<input id="search" type="search" placeholder="Código o número" maxlength="32"></label>
+        <label>Centro<select id="hub"><option value="">Todos</option></select></label>
+        <label>Prioridad<select id="state"><option value="">Todas</option><option value="yes">Revisar</option><option value="no">Fuera del cupo</option></select></label>
+        <button class="action" id="download">Exportar CSV ↓</button>
+      </div>
+      <div class="line"><span id="count" role="status"></span><button class="link" id="clear">Limpiar filtros</button></div>
+      <table><caption>Orden global del último día. Abrí un código para ver el detalle.</caption><thead><tr><th>Puesto</th><th>Lote</th><th>Centro</th><th>Riesgo</th><th>Valor</th><th>Beneficio esperado</th><th>Prioridad</th></tr></thead><tbody id="queue"></tbody></table>
+      <p id="empty" hidden>Ningún lote coincide. Probá con otro código o limpiá los filtros.</p>
+      <div class="line" id="paginator"><button class="action secondary" id="prev">← Anterior</button><strong id="pageno"></strong><button id="next" class="action secondary">Siguiente →</button></div>
+    </article>
+  </section>
+  <section id="calidad" hidden aria-label="Control de datos">
+    <p class="description">La prueba introduce errores de lectura en un grupo independiente. Solo los lotes con datos completos pasan al modelo. Los demás quedan aparte para revisión humana.</p>
+    <div id="intake" class="kpis"></div>
+    <div class="grid">
+      <article><h2>Excepciones de telemetría</h2><p class="small">Sin puntaje automático · No se reemplazan lecturas.</p><table><caption>Lotes apartados</caption><thead><tr><th>Lote</th><th>Centro</th><th>Motivo</th></tr></thead><tbody id="issues"></tbody></table><button class="action" id="exceptions">Exportar excepciones ↓</button></article>
+      <article><figure class="logger"><img src="@@logger@@" alt="Equipo de medición en un centro de distribución"><figcaption>Ilustración con IA</figcaption></figure><h2>¿Qué sigue?</h2><ol><li>Revisá el registro y la hora del sensor.</li><li>Enviá la excepción al responsable de calidad.</li><li>Documentá la decisión antes de cerrar el caso.</li></ol><small>Esta demostración no envía avisos ni autoriza entregas.</small></article>
+    </div>
+  </section>
+  <section id="modelos" hidden aria-label="Evaluación predictiva">
+    <article>
+      <h2>Cuatro formas de asignar el cupo</h2>
+      <p class="small" id="policyNote"></p>
+      <table><caption>Resultados según el método de priorización</caption><thead><tr><th>Método</th><th>Revisiones</th><th>Detectados</th><th>Precisión</th><th>Detección</th><th>Costo total</th></tr></thead><tbody id="modelRows"></tbody></table>
+      <small>Precisión: rechazos entre los lotes revisados. Detección: parte de todos los rechazos que se logró priorizar. El costo se expresa en colones.</small>
+      <button id="compareCSV" class="action secondary">Exportar comparación ↓</button>
+    </article>
+    <div class="grid" id="original">
+      <article>
+        <h2>Precisión y detección</h2>
+        <p class="small">Período base · Orden por probabilidad, sin ponderar el valor.</p>
+        <div id="prPlot" class="plot"></div>
+        <div class="legend"><span>Precisión</span><span class="orange" id="prevalence"></span></div>
+        <small>Eje horizontal: detección. Eje vertical: precisión. La línea punteada representa la frecuencia de rechazo del período.</small>
+      </article>
+      <article><h2>Evaluación predictiva</h2>
+        <table><caption>Período base · Sin ajustar por valor</caption><thead><tr><th>Puntuación</th><th>AP</th><th>ROC AUC</th></tr></thead><tbody id="scoreRows"></tbody></table>
+        <small>AP resume la precisión a lo largo de la curva. ROC AUC mide la capacidad de ordenar un rechazo por encima de un caso sin rechazo.</small><p id="origin"></p>
+      </article>
+    </div>
+    <details><summary>Del experimento a una prueba en empresa</summary><p>El entrenamiento y la calibración usan fechas anteriores a las de evaluación. La regla de exposición por valor se formuló después de ver el período base. Para contrastarla, se ensayó otra operación simulada en 2026 sin reajustar el modelo. No hay validación externa.</p><p>Antes de usar estas prioridades, compará ambas listas sin intervenir, revisá al azar lotes fuera del cupo y medí tiempos y costos reales por centro. Conservá siempre los controles obligatorios.</p></details>
+  </section>
+  <footer>Datos y costos simulados. Los puntajes estiman rechazos comerciales: no certifican la inocuidad ni sustituyen controles obligatorios.</footer>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle">
+  <div class="line"><strong class="kicker">Nexo Frío · Simulación</strong><button id="close" aria-label="Cerrar detalle">×</button></div>
+  <h2 id="detailTitle"></h2>
+  <div id="detailBody"></div>
+  <button id="accept" class="action">Entendido</button>
+</dialog>
+<script type="application/json" id="data">@@DATA@@</script>
+<script type="application/json" id="v2">@@V2@@</script>
+<script type="application/json" id="risk">@@RISK@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

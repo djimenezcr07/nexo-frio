@@ -1,0 +1,17 @@
+name: Reproducir y verificar
+on: [push, pull_request]
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements-review.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: make all
+      - run: python tests_web/check.py

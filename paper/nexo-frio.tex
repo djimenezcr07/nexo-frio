@@ -1,0 +1,329 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,graphicx,booktabs,cite,tikz}
+\usepackage[hidelinks,pdfauthor={djimenezcr07},pdftitle={Nexo Frio: Allocating Cold-Chain Inspections Under a Daily Capacity Constraint}]{hyperref}
+\definecolor{petrol}{HTML}{067163}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{copper}{HTML}{AD4D19}
+\graphicspath{{../outputs/figures/}{../../outputs/figures/}}
+\newcommand{\crc}{\text{CRC}}
+\newcommand{\degC}{^{\circ}\mathrm{C}}
+\begin{document}
+\title{Nexo Fr\'io: Allocating Cold-Chain Inspections\\Under a Daily Capacity Constraint}
+\author{\IEEEauthorblockN{djimenezcr07}
+\IEEEauthorblockA{Independent project portfolio}}
+\maketitle
+
+\begin{abstract}
+A produce distributor can review twelve of every hundred inbound lots before receiving them. Should the team prioritize the largest temperature deviations, the most likely commercial rejections, or the largest recoverable losses? This study compares these objectives on 36,500 synthetic lots with 438,000 sensor readings. A chronological evaluation separates model fitting, probability calibration, and testing, allowing three days for outcomes to mature between stages. On 7,900 held-out lots, a peak-deviation rule selected 207 of 910 eventual rejections. Gradient boosting ranked by expected recovery selected 406 under the same daily quota. Under an assumed 65\% recovery rate and explicit operating charges, modeled cost fell by 20.5\% relative to the rule. Ranking the same predictions by risk alone selected 28 additional rejections but increased modeled cost by 4.61 million Costa Rican colones. A second evaluation uses a stricter thermal-exposure-and-value benchmark and a shifted synthetic period, with no model retraining. A separate intake test routes invalid traces to human review without stopping the eligible queue. These are simulated commercial outcomes, not measured savings or evidence of food safety.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cold chain, cost-sensitive learning, decision support, predictive analytics, quality inspection, synthetic data.
+\end{IEEEkeywords}
+
+\section{Introduction}
+At 08:00, a receiving supervisor has a list of 100 lots, two hours of staff attention if each review takes ten minutes, and no opportunity to move unused time to tomorrow. One lot has a brief temperature spike. Another shows smaller but persistent deviations, a delayed trip, and damaged packaging. A third is less likely to fail than either but carries twice the merchandise value. Which one deserves the last review?
+
+The United Nations Environment Programme and the Food and Agriculture Organization describe the role of cold chains in reducing food loss and the environmental costs of cooling~\cite{cold}. Their report motivates the problem. It supplies neither the observations nor the economic parameters in this experiment. The question here is narrower: given a fixed review budget, how much does the way a team ranks incoming lots change the commercial losses it could address?
+
+Nexo Fr\'io is a decision-support prototype for VerduNexo Distribuci\'on, a fictional distributor with three receiving hubs in Costa Rica. A \emph{rejection} means that a lot would fail an agreed commercial quality check. It does not establish a hazard. A review represents a chance to recover commercial value through an authorized process such as a supplier credit. No ranking may authorize release, override required checks, or determine whether food is fit for consumption.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\sffamily\footnotesize,align=center}]
+\draw[navy,->,line width=.7pt] (0,0)--(8.45,0);
+\foreach \i in {0,...,11} \fill[petrol] (.13+.212*\i,0) circle (1.7pt);
+\node[above,navy] at (1.31,.13){07:00--07:55};
+\node[below] at (1.31,-.13){12 readings per lot\\Shipment details};
+\draw[navy,thick] (3.93,-.13)--(3.93,.13);
+\node[above,navy] at (3.93,.13){08:00};
+\node[below] at (3.93,-.13){Freeze inputs\\Rank 100 lots};
+\draw[white,line width=4pt] (5.35,0)--(5.72,0);
+\draw[navy] (5.37,-.1)--(5.48,.1) (5.56,-.1)--(5.67,.1);
+\fill[copper] (7.06,0) circle (2.4pt);
+\node[above,copper] at (7.06,.13){72 h later};
+\node[below] at (7.06,-.13){Outcome available\\for all 100 lots};
+\draw[->,navy,line width=.6pt] (3.93,-1.04)--(3.93,-1.36);
+\node[draw=navy,fill=navy!5,minimum width=3.8cm,minimum height=.53cm] at (3.93,-1.65){12 discretionary reviews};
+\end{tikzpicture}
+\caption{Decision clock for one batch. Sensor readings precede ranking. Delayed outcomes support evaluation only. The time axis is schematic.}
+\label{fig:clock}
+\end{figure}
+
+The study makes three comparisons. First, it tests whether a model using multiple shipment attributes can identify more rejection risk than a transparent peak-temperature rule. Second, it holds the fitted model constant and changes only the ranking objective. This isolates the effect of considering merchandise value. Third, it tests which conclusions survive changes in capacity and recovery assumptions. The principal comparison is the value-ranked boosted policy versus the peak rule at twelve reviews per day. The risk-only ranking is a diagnostic analysis rather than a second model.
+
+\section{Data and Decision Boundary}
+\subsection{Synthetic operating environment}
+Each day of 2025 contributes 100 new lots. The generator uses a fixed random seed of 731. It draws the receiving hub from Heredia, Alajuela, and Cartago with probabilities 0.40, 0.34, and 0.26. Independent commodity draws assign berries, greens, and stone fruit with probabilities 0.33, 0.41, and 0.26. These names describe simulated routes, not conditions at actual facilities.
+
+The generator assigns the three categories reference temperatures of 4, 6, and 8~$\degC$, respectively. These values are simulation coordinates, not handling limits. Corresponding base lot values are 215,000, 135,000, and 170,000 Costa Rican colones (CRC). A lognormal multiplier with log mean zero and log standard deviation 0.42 varies the value within each commodity. The result is rounded to hundreds of colones and bounded between CRC 50,000 and CRC 550,000.
+
+Fig.~\ref{fig:clock} defines the information boundary. A manifest records hub, commodity, elapsed travel, delay, reported packaging damage, reference temperature, and lot value by the morning cutoff. The experiment assumes that staff can obtain these fields before ranking. An actual implementation would have to verify that the damage flag originates with the shipper and that neither travel nor delay includes a later receiving timestamp.
+
+\subsection{Temperature traces and synthetic labels}
+A shared daily disturbance affects both shipment delays and temperature deviations. A second term rises linearly from zero to one between zero-based day indices 250 and 325, increasing late-year delays and damage risk. For each lot, the simulator adds a persistent offset, measurement noise, and a possible temporary excursion to the product reference. The excursion mechanism activates with probability 0.21 and adds between 1 and 4.5~$\degC$ for a random span, truncated at the end of the trace. Readings are rounded to hundredths of a degree.
+
+Let $E$ count readings above the reference by more than 1.5~$\degC$. Let $D$ indicate packaging damage, $L$ denote delay in minutes, and $T$ denote travel minutes. The simulator samples a binary outcome from a Bernoulli distribution with log odds
+\begin{align}
+\eta={}& b + 1.50D + 0.65\,\mathbf{1}_{L\ge38}
+       +0.32\,\mathbf{1}_{T>260} +0.20E \notag\\
+       &+1.40\,\mathbf{1}_{E\ge4}\mathbf{1}_{L\ge26}
+       +1.20D\,\mathbf{1}_{T>215}.
+\label{eq:dgp}
+\end{align}
+Here $b$ is $-3.72$ plus 0.40 for berries, 0.19 for Alajuela, 0.13 times the shared disturbance, and 0.17 times the late-year term. Neither latent term enters the feature matrix. Equation~\eqref{eq:dgp} deliberately rewards interactions between delays, sustained exposure, and damage. This gives a flexible tree model a structural advantage over a linear model without interaction terms. The coefficients are design choices, not fitted estimates of deterioration.
+
+\begin{table}[!t]
+\caption{Chronological Partitions and Outcome Availability}
+\label{tab:split}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Stage & Dates in 2025 & Days & Lots & Rejections\\
+\midrule
+Training & Jan. 1--Aug. 8 & 220 & 22,000 & 2,003\\
+Gap & Aug. 9--11 & 3 & 300 & ---\\
+Calibration & Aug. 12--Oct. 10 & 60 & 6,000 & 466\\
+Gap & Oct. 11--13 & 3 & 300 & ---\\
+Evaluation & Oct. 14--Dec. 31 & 79 & 7,900 & 910\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\columnwidth}\footnotesize
+Gap lots are generated but excluded from fitting, calibration, and evaluation. The last evaluation labels mature on Jan. 3, 2026.
+\end{minipage}
+\end{table}
+
+\subsection{Data contracts and chronological separation}
+SQLite stores one manifest and one delayed outcome per lot, plus a telemetry table keyed by lot and time offset. Valid offsets run from $-60$ to $-5$ minutes in five-minute steps. Foreign keys, unique offsets, and a twelve-reading count guard against broken joins. The loader checks that each label date is exactly three days after the corresponding decision date.
+
+The predictor view reads only the manifest and telemetry. It derives the peak and mean deviations from the reference, the temperature range, $E$, the change in mean between the last five and first seven samples, and a positive-deviation integral. The integral multiplies the sum of positive deviations by five minutes. This rectangle approximation expresses cumulative exposure in degree-minutes. An explicit feature list excludes identifiers, dates, label fields, and monetary value. Value enters the ranking step separately.
+
+Table~\ref{tab:split} shows how the experiment respects label latency. The last training outcome becomes available on August 11, a day before calibration begins. The last calibration outcome becomes available on October 13, a day before evaluation begins. The pipeline joins outcomes for offline scoring, checks both date boundaries, and never updates the fitted models during the holdout. A random split would instead allow later observations to inform an earlier decision.
+
+\section{Prediction and Allocation}
+\subsection{From observations to rejection probabilities}
+The comparator orders each daily batch by maximum temperature deviation from its product reference. It needs neither training labels nor price information. It is a deliberately simple benchmark rather than a reconstruction of an experienced supervisor's judgment.
+
+The two learned predictors use scikit-learn~\cite{sklearn}. Training-set means and standard deviations scale nine numerical inputs: travel, delay, damage, and the six telemetry summaries. Hub and commodity use indicator coding with the first level omitted. The same transformation applies unchanged to calibration and test data.
+
+Logistic regression uses an inverse regularization strength of one and a limit of 1,000 iterations. Histogram gradient boosting uses 120 iterations, a learning rate of 0.07, up to 15 leaves per tree, at least 60 observations per leaf, and a squared-weight penalty of two. Early stopping is disabled. A separate logistic regression with inverse regularization strength $10^6$ maps each model's raw decision score to a probability using only the calibration window. This sigmoid adjustment follows the distinction between ranking and probability estimation discussed in~\cite{calibration}.
+
+\subsection{A daily allocation problem}
+For lot $i$, let $p_i$ be its estimated rejection probability, $v_i$ its value in CRC, and $x_i$ a binary review decision. The scenario assumes recovery of a constant fraction $r=0.65$ of each reviewed rejection and a charge $c=4{,}000$ CRC for each review. The team solves the following problem separately on every day $d$:
+\begin{align}
+\max_{\{x_i\}}\quad &\sum_{i\in d}x_i(rp_i v_i-c),\notag\\
+\text{subject to}\quad &\sum_{i\in d}x_i=K,\quad x_i\in\{0,1\},\quad K=12.
+\label{eq:rank}
+\end{align}
+All reviews consume equal resources. If an unselected lot has a larger expected benefit than a selected one, exchanging them increases the objective without changing workload. Repeated exchanges yield the top $K$ scores. The smaller lot identifier breaks exact ties. With a common fee and a positive common recovery fraction, sorting by $p_i v_i$ gives the same order. If unused capacity were allowed, the team could also decline reviews with negative expected benefit.
+
+Consider the final review on December 31. Lot VN-36494 has estimated risk 53.86\% and value CRC 114,600. Lot VN-36406 has risk 33.89\% and value CRC 173,900. Using unrounded scores, their estimated net benefits are CRC 36,123 and CRC 34,306. The former takes slot twelve. Neither outcome is available to break the near tie. The difference of CRC 1,817 is small enough to warrant checking the underlying values before an expensive intervention.
+
+\subsection{Cost accounting}
+With $y_i=1$ for a simulated commercial rejection, total modeled cost over $H$ days is
+\begin{equation}
+C(x)=\sum_i\!\left[y_i v_i(1-rx_i)+cx_i\right]+HF.
+\label{eq:cost}
+\end{equation}
+The incremental analytics charge $F$ is CRC 12,000 per day for either learned policy and zero for the rule. A missed rejection loses its full value. A reviewed rejection loses the remaining 35\% plus the review charge. A reviewed acceptable lot costs only the review charge before fixed overhead. All costs are nominal scenario amounts. No quantity in~\eqref{eq:cost} measures kilograms of waste, medical risk, energy use, or realized revenue.
+
+The assumed recovery fraction is not learned from historical actions. The simulator generates the unmitigated outcome of every lot. It then evaluates alternative selections on the same outcomes. This paired accounting makes a comparison possible without establishing that a specific intervention would recover any particular fraction of value in practice.
+
+\subsection{Evaluation protocol}
+The first evaluation scores all 7,900 lots without applying a quota. Average precision (AP) weights precision by successive increases in recall. Precision--recall curves help interpret a comparatively uncommon positive class~\cite{pr}. The area under the receiver operating characteristic curve (ROC AUC) measures discrimination across classes. Mean squared probability error, the Brier score, is computed for the two probability models only.
+
+The second evaluation applies the daily quota before pooling counts. Precision is the number of selected rejections divided by all reviews. Recall divides that same count by all rejections. The main economic contrast is $C_{\mathrm{rule}}-C_{\mathrm{boost}}$. A positive value favors the learned policy.
+
+For uncertainty, the analysis resamples paired daily cost differences using circular blocks~\cite{block}. Each of 2,000 replicates draws twelve independent starting days with replacement, concatenates seven-day blocks with wraparound, truncates the series to 79 days, and sums it. The 2.5th and 97.5th percentiles form the reported interval. Resampling whole days preserves the quota and shared shocks. Wrapping December into October is only an approximation, particularly because the generator introduces drift.
+
+\section{Results}
+\subsection{Risk discrimination and probability drift}
+The rejection rate rose from 7.77\% in calibration to 11.52\% in testing. Average delay increased from 18.42 minutes in training to 22.74 minutes in testing, a change of 0.244 training standard deviations. The test set therefore challenges a probability mapping learned in a lower-risk period.
+
+Table~\ref{tab:predict} and Fig.~\ref{fig:pr} summarize predictive performance. Both fitted models outperform peak deviation on AP. The gain in ROC AUC from logistic regression to boosting is only 0.006 after rounding. That difference alone would give the supervisor little guidance about allocating a scarce review.
+
+\begin{table}[!t]
+\caption{Risk Scores Before Daily Allocation}
+\label{tab:predict}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Score & AP & ROC AUC & Brier score\\
+\midrule
+Peak deviation & 0.213 & 0.664 & ---\\
+Logistic regression & 0.449 & 0.803 & 0.0815\\
+Histogram gradient boosting & 0.476 & 0.809 & 0.0786\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{precision_recall.pdf}
+\caption{Precision and recall over pooled holdout risk scores. The horizontal reference is the test rejection rate. Curves do not apply the daily quota or weight merchandise value.}
+\label{fig:pr}
+\end{figure}
+
+The boosted model's mean predicted risk is 9.91\%, below the 11.52\% observed frequency. Sorting all test lots by risk into ten equal groups reveals a larger error among high scores (Fig.~\ref{fig:cal}). In the top group, the mean forecast is 46.28\% and the observed frequency is 52.91\%. The gap matters for planning workload and budgeting recovery. A team can prioritize effectively and still underestimate how many lots will require attention. A top risk decile is not the same set as twelve value-ranked lots per day.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=.111cm,y=.066cm,every node/.style={font=\sffamily\footnotesize}]
+\foreach \i in {0,10,...,60}{
+\draw[navy!18] (0,\i)--(60,\i);
+\node[left] at (0,\i){\i};
+\node[below] at (\i,0){\i};}
+\draw[navy,thin] (0,60)--(0,0)--(60,0);
+\draw[navy,dashed,line width=.65pt] (0,0)--(60,60);
+\input{deciles}
+\node[below] at (30,-6.5){Mean predicted rejection risk (\%)};
+\node[rotate=90] at (-8,30){Observed rejection rate (\%)};
+\draw[copper] (45.5,53.5)--(40,56)--(37.5,56);
+\node[left,copper] at (37.5,56){Highest decile};
+\node[navy] at (44,17){Perfect calibration};
+\draw[navy,dashed,line width=.65pt] (30,17)--(34,17);
+\end{tikzpicture}
+\caption{Reliability of boosted predictions. Each point represents 790 lots. Points above the diagonal indicate underestimated rejection frequency.}
+\label{fig:cal}
+\end{figure}
+
+\subsection{What the fixed budget buys}
+Each policy reviews 948 lots in total. Table~\ref{tab:policies} separates cost from rejection counts. The boosted value policy selects 199 more rejections than the peak rule. It still reviews 542 acceptable lots and misses 504 rejections, more than half of the total.
+
+\begin{table}[!t]
+\caption{Holdout Outcomes at Twelve Reviews per Day}
+\label{tab:policies}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Policy & Hits & Prec. (\%) & Recall (\%) & Cost\\
+\midrule
+\csname @@input\endcsname policies.tex 
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\columnwidth}\footnotesize
+Hits are eventual rejections selected for review. Cost is in millions of CRC over 79 days, including fees and applicable overhead. Risk orders by $p_i$; value orders by $p_i v_i$.
+\end{minipage}
+\end{table}
+
+Without additional review, rejected merchandise represents CRC 170,954,500. Among these lots the peak rule selects CRC 38,602,800 in exposure, while the boosted value policy selects CRC 87,256,600. Both incur CRC 3,792,000 in review charges. The learned policy also incurs CRC 948,000 in incremental overhead. Substituting into~\eqref{eq:cost}, the cost advantage is
+\begin{align}
+\Delta C &= 0.65(87{,}256{,}600-38{,}602{,}800)\notag\\
+         &\quad -948{,}000 = 30{,}676{,}970\ \crc .
+\label{eq:advantage}
+\end{align}
+This is 20.5\% of the peak rule's cost, not 20.5\% of annual sales. It is a scenario result for 79 days only.
+
+\subsection{Risk and value disagree on 184 slots}
+Holding the boosted predictions fixed isolates the effect of the objective. Ranking by rejection probability alone selects 434 rejections, 28 more than value ranking. The two policies agree on 764 of their 948 reviews, including 360 rejections. The remaining 184 slots on each side account for the entire difference.
+
+The risk-only selections contain 74 rejections worth CRC 7,418,700. The value-only selections contain just 46, but their combined value reaches CRC 14,509,500. At 65\% recovery, the latter group yields CRC 4,609,020 more modeled recovery for identical effort. This trade-off is a management decision. If each rejection triggers a service penalty unrelated to invoice size, a count-based policy may be preferable.
+
+On these frozen queues, an equal service penalty of CRC 164,608 per additional miss would erase the value policy's cost advantage. A business using that penalty should rerank the lots under the new objective.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{daily_savings.pdf}
+\caption{Cumulative modeled cost difference between the peak rule and boosted value ranking. The interval applies only to the final total, not to the trajectory.}
+\label{fig:acc}
+\end{figure}
+
+\subsection{Day-to-day uncertainty}
+The paired 95\% block interval against the peak rule is CRC 25.98--35.72 million (Fig.~\ref{fig:acc}). Boosting costs more on five of 79 days, with a maximum shortfall of CRC 228,580. Its advantage over value-ranked logistic regression is CRC 2.54 million (interval: CRC 0.50--4.58 million). Extra boosting-related costs above CRC 32,165 per day would erase that point-estimate advantage. These intervals condition on the fitted models, generated year, accounting assumptions, and seven-day blocks; they do not quantify uncertainty about real recovery.
+
+\section{Operating Limits and Sensitivity}
+\subsection{Capacity and recovery}
+Increasing the quota from 12 to 20 reviews per day increases boosted hits from 406 to 549 and reduces its modeled cost from CRC 118.98 to CRC 106.33 million. The relative advantage over the peak rule falls because the rule also gains slots. Fig.~\ref{fig:capacity} compares equal budgets, not alternative staffing costs.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{capacity.pdf}
+\caption{Matched-budget advantage over the peak rule as daily reviews range from one to thirty. The marked point denotes the scenario budget, not an optimized staffing recommendation.}
+\label{fig:capacity}
+\end{figure}
+
+At equal capacity, a common review fee cancels from the paired cost difference. Changing recovery from 25\% to 85\% increases the advantage over the peak rule from CRC 11.22 to CRC 40.41 million. Break-even recovery is 1.95\% against the peak rule, but 5.43\% against no discretionary reviews because review fees also apply. The simulation does not establish actual recovery.
+
+\subsection{Hub-level distribution}
+Table~\ref{tab:hubs} shows the pooled policy's impact across hubs. For reporting only, each day's fixed charge is shared equally among active hubs and then equally among their lots. The allocation does not change rankings. The boosted queue assigns 343 slots to Alajuela, 280 to Cartago, and 325 to Heredia. Recall differs by 8.0 percentage points between Cartago and Heredia despite higher recall than the peak rule at each hub.
+
+\begin{table}[!t]
+\caption{Holdout Review Coverage by Receiving Hub}
+\label{tab:hubs}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Hub & Lots & Rejected & Peak (\%) & Value (\%) & Gain\\
+\midrule
+Alajuela & 2,691 & 330 & 23.0 & 43.3 & 9.84\\
+Cartago & 2,081 & 257 & 23.7 & 49.8 & 10.29\\
+Heredia & 3,128 & 323 & 21.7 & 41.8 & 10.55\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\columnwidth}\footnotesize
+Peak and Value show recall for the peak rule and the boosted value policy. Gain is modeled net cost reduction in millions of CRC.
+\end{minipage}
+\end{table}
+
+Value ranking can divert attention from lower-priced lots, and a pooled quota assumes staff availability across sites. A pilot should track coverage by site, product and supplier and weigh the cost of imposing minimum coverage.
+
+\subsection{A fixed team at each hub}
+An exploratory stress test removes the assumption of fully mobile staff. Rounding the generator's expected hub shares to a twelve-slot budget assigns five reviews to Heredia, four to Alajuela, and three to Cartago. Each hub ranks its own lots by the same boosted value score. All hubs have enough lots to fill their daily quotas. No model is retrained. Table~\ref{tab:local} compares the resulting allocation with network pooling.
+
+\begin{table}[!t]
+\caption{Effect of Fixed Local Staffing on Review Allocation}
+\label{tab:local}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Pooled capacity} & \multicolumn{2}{c}{Local capacity}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Hub & Reviews & Hits & Reviews & Hits\\
+\midrule
+Alajuela & 343 & 143 & 316 & 129\\
+Cartago & 280 & 128 & 237 & 109\\
+Heredia & 325 & 135 & 395 & 144\\
+\midrule
+Network & 948 & 406 & 948 & 382\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Fixed staffing changes 150 assignments and narrows the hub recall gap from 8.0 to 5.5 percentage points, but selects 24 fewer rejections. It costs CRC 4.01 million more than pooling. A team paying more than this for coordination would prefer fixed staffing in this scenario.
+
+\section{Validation Beyond the Simulation}
+\subsection{What must be measured in a pilot}
+The next step is shadow evaluation: record proposed and existing queues, freeze timestamped inputs, and retain the supervisor's decision. Record review durations, changes, operating costs and matured outcomes. A real operation that labels only inspected lots would need a separately budgeted random audit of unreviewed lots. An authorized later control study could compare discretionary actions and actual supplier credits without changing mandatory checks.
+
+\subsection{Monitoring and fallback}
+Strict offline builds reject incomplete fixtures; the version 2 intake example instead isolates affected lots. A production service also needs a fallback for stale manifests, unexpected categories, and feed failures. Monitor probability calibration after labels mature and retain the existing process if inputs or staffing are unreliable.
+
+\subsection{Reproducibility}
+The pinned Python environment regenerates the datasets, scores and policy tables with \texttt{src.run} and \texttt{src.v2}. The original audit in \texttt{paper/evidence.py} checks costs, ranking overlap, calibration and local staffing. The second audit reconstructs the added comparisons from exported lots before the evidence table is generated. Neither dataset contains customer or supplier records.
+
+\section{Second Benchmark and Robustness Extension}
+\label{sec:v2}
+\subsection{A stronger rule without training}
+A sustained, moderate excursion may matter more than a single spike. The second rule uses the degree-minute exposure $B_i=5\sum_t\max(0,T_{it}-T_i^\star)$ constructed before the receipt cutoff, multiplied by the declared lot value $v_i$. It ranks by $B_i v_i$ without fitting any weights or using labels. This is a heuristic, not a probability estimate. Neither manual rule pays the incremental analytics charge. All four policies use the same daily inspection budget.
+
+Table~\ref{tab:v2} first reports the comparison on the previously examined holdout. The added benchmark is exploratory there. The second period is a separately generated synthetic stress scenario using the fixed reference-trained, reference-calibrated models without re-estimation or rule changes. The scenario adds 25 min of delay in Alajuela and 0.65~$\degC$ of offset in Cartago, and adds 0.45 to the synthetic rejection log odds for lots with $E\ge4$. Unlike a random seed check alone, it tests a known change in the operating assumptions. It is not an external validation on a real distributor.
+
+\input{v2-results.tex}
+
+\subsection{An exception route for incomplete data}
+The strict baseline rejects an invalid fixture. The new batch intake instead validates records by lot and checks that the data match the pre-decision sampling grid. Affected lots enter a manual-review list with a reason. They do not receive a lower score or silently disappear. Valid lots remain eligible without waiting for the affected records. This is an intake demonstration separate from the policy comparisons; manual work is not counted as one of their inspection slots.
+
+The operational next experiment should record fallback volume and staff time per exception alongside model performance. Actual measurements of produce in transit, such as the mango transport data in~\cite{mango}, can ground the simulated temperature traces, but a single observed shipment cannot identify a commercial rejection probability or a recoverable loss for this fictional operation. A pilot would still need outcomes, cost evidence, and the existing human comparator.
+
+\section{Conclusion}
+At equal workload the original experiments show that changing the ranking objective changes which rejections are prioritized and how much value is at risk. Benchmark choice and recovery assumptions materially change the estimated advantage. The 184 reviews that differ between those objectives explain why. The practical next step is to measure which losses a review can actually recover, how long it takes, and what a missed low-value rejection costs. Those measurements would determine the appropriate objective before any deployment.
+
+\section*{Acknowledgment}
+OpenAI ChatGPT assisted with the fictional scenario, software, analysis, diagrams, and manuscript text throughout this project. Numerical exhibits derive from the seeded simulation and exported scores. This independent demonstration has not undergone peer review.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

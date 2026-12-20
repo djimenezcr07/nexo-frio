@@ -1,0 +1,2105 @@
+{
+  "dataset": {
+    "seed": 731,
+    "readings": 438000,
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "days": 365,
+    "lots": 36500,
+    "rejections": 3421
+  },
+  "models": [
+    {
+      "id": "rule",
+      "name": "Peak deviation",
+      "ap": 0.21296298376774758,
+      "auc": 0.66401491927243,
+      "brier": null,
+      "inspections": 948,
+      "caught": 207,
+      "recall": 0.22747252747252747,
+      "precision": 0.21835443037974683,
+      "cost_crc": 149654680,
+      "savings_crc": 0
+    },
+    {
+      "id": "logistic",
+      "name": "Logistic regression",
+      "ap": 0.44876488355196087,
+      "auc": 0.8032346051659356,
+      "brier": 0.08145644069021728,
+      "inspections": 948,
+      "caught": 373,
+      "recall": 0.4098901098901099,
+      "precision": 0.39345991561181437,
+      "cost_crc": 121518755,
+      "savings_crc": 28135925
+    },
+    {
+      "id": "boost",
+      "name": "Histogram gradient boosting",
+      "ap": 0.47575508060524013,
+      "auc": 0.808874451728529,
+      "brier": 0.07860403505111366,
+      "inspections": 948,
+      "caught": 406,
+      "recall": 0.4461538461538462,
+      "precision": 0.4282700421940928,
+      "cost_crc": 118977710,
+      "savings_crc": 30676970
+    }
+  ],
+  "slices": [
+    {
+      "hub": "Alajuela",
+      "lots": 2691,
+      "rejections": 330,
+      "caught": 143,
+      "rule_caught": 76,
+      "cost_crc": 42089645,
+      "rule_cost_crc": 51926120,
+      "savings_crc": 9836475,
+      "recall": 0.43333333333333335,
+      "rule_recall": 0.23030303030303031
+    },
+    {
+      "hub": "Cartago",
+      "lots": 2081,
+      "rejections": 257,
+      "caught": 128,
+      "rule_caught": 61,
+      "cost_crc": 33379080,
+      "rule_cost_crc": 43673210,
+      "savings_crc": 10294130,
+      "recall": 0.4980544747081712,
+      "rule_recall": 0.23735408560311283
+    },
+    {
+      "hub": "Heredia",
+      "lots": 3128,
+      "rejections": 323,
+      "caught": 135,
+      "rule_caught": 70,
+      "cost_crc": 43508985,
+      "rule_cost_crc": 54055350,
+      "savings_crc": 10546365,
+      "recall": 0.4179566563467492,
+      "rule_recall": 0.21671826625386997
+    }
+  ],
+  "sensitivity": [
+    {
+      "recovery": 0.25,
+      "inspection_crc": 2000,
+      "cost_crc": 151984350,
+      "rule_cost_crc": 163199800,
+      "savings_crc": 11215450
+    },
+    {
+      "recovery": 0.25,
+      "inspection_crc": 4000,
+      "cost_crc": 153880350,
+      "rule_cost_crc": 165095800,
+      "savings_crc": 11215450
+    },
+    {
+      "recovery": 0.25,
+      "inspection_crc": 8000,
+      "cost_crc": 157672350,
+      "rule_cost_crc": 168887800,
+      "savings_crc": 11215450
+    },
+    {
+      "recovery": 0.45,
+      "inspection_crc": 2000,
+      "cost_crc": 134533030,
+      "rule_cost_crc": 155479240,
+      "savings_crc": 20946210
+    },
+    {
+      "recovery": 0.45,
+      "inspection_crc": 4000,
+      "cost_crc": 136429030,
+      "rule_cost_crc": 157375240,
+      "savings_crc": 20946210
+    },
+    {
+      "recovery": 0.45,
+      "inspection_crc": 8000,
+      "cost_crc": 140221030,
+      "rule_cost_crc": 161167240,
+      "savings_crc": 20946210
+    },
+    {
+      "recovery": 0.65,
+      "inspection_crc": 2000,
+      "cost_crc": 117081710,
+      "rule_cost_crc": 147758680,
+      "savings_crc": 30676970
+    },
+    {
+      "recovery": 0.65,
+      "inspection_crc": 4000,
+      "cost_crc": 118977710,
+      "rule_cost_crc": 149654680,
+      "savings_crc": 30676970
+    },
+    {
+      "recovery": 0.65,
+      "inspection_crc": 8000,
+      "cost_crc": 122769710,
+      "rule_cost_crc": 153446680,
+      "savings_crc": 30676970
+    },
+    {
+      "recovery": 0.85,
+      "inspection_crc": 2000,
+      "cost_crc": 99630390,
+      "rule_cost_crc": 140038120,
+      "savings_crc": 40407730
+    },
+    {
+      "recovery": 0.85,
+      "inspection_crc": 4000,
+      "cost_crc": 101526390,
+      "rule_cost_crc": 141934120,
+      "savings_crc": 40407730
+    },
+    {
+      "recovery": 0.85,
+      "inspection_crc": 8000,
+      "cost_crc": 105318390,
+      "rule_cost_crc": 145726120,
+      "savings_crc": 40407730
+    }
+  ],
+  "capacity": [
+    {
+      "k": 1,
+      "caught": 44,
+      "recall": 0.04835164835164835,
+      "cost_crc": 163403525,
+      "rule_cost_crc": 168928355,
+      "savings_crc": 5524830
+    },
+    {
+      "k": 2,
+      "caught": 87,
+      "recall": 0.0956043956043956,
+      "cost_crc": 156360940,
+      "rule_cost_crc": 166691545,
+      "savings_crc": 10330605
+    },
+    {
+      "k": 3,
+      "caught": 126,
+      "recall": 0.13846153846153847,
+      "cost_crc": 151141930,
+      "rule_cost_crc": 165337955,
+      "savings_crc": 14196025
+    },
+    {
+      "k": 4,
+      "caught": 162,
+      "recall": 0.17802197802197803,
+      "cost_crc": 146086850,
+      "rule_cost_crc": 163699210,
+      "savings_crc": 17612360
+    },
+    {
+      "k": 5,
+      "caught": 200,
+      "recall": 0.21978021978021978,
+      "cost_crc": 141544100,
+      "rule_cost_crc": 162117535,
+      "savings_crc": 20573435
+    },
+    {
+      "k": 6,
+      "caught": 232,
+      "recall": 0.2549450549450549,
+      "cost_crc": 137349165,
+      "rule_cost_crc": 159909520,
+      "savings_crc": 22560355
+    },
+    {
+      "k": 7,
+      "caught": 266,
+      "recall": 0.2923076923076923,
+      "cost_crc": 133698670,
+      "rule_cost_crc": 158261870,
+      "savings_crc": 24563200
+    },
+    {
+      "k": 8,
+      "caught": 297,
+      "recall": 0.3263736263736264,
+      "cost_crc": 129894190,
+      "rule_cost_crc": 156484675,
+      "savings_crc": 26590485
+    },
+    {
+      "k": 9,
+      "caught": 326,
+      "recall": 0.35824175824175825,
+      "cost_crc": 126734055,
+      "rule_cost_crc": 154681350,
+      "savings_crc": 27947295
+    },
+    {
+      "k": 10,
+      "caught": 346,
+      "recall": 0.3802197802197802,
+      "cost_crc": 124862870,
+      "rule_cost_crc": 153097790,
+      "savings_crc": 28234920
+    },
+    {
+      "k": 11,
+      "caught": 373,
+      "recall": 0.4098901098901099,
+      "cost_crc": 122275450,
+      "rule_cost_crc": 151534510,
+      "savings_crc": 29259060
+    },
+    {
+      "k": 12,
+      "caught": 406,
+      "recall": 0.4461538461538462,
+      "cost_crc": 118977710,
+      "rule_cost_crc": 149654680,
+      "savings_crc": 30676970
+    },
+    {
+      "k": 13,
+      "caught": 424,
+      "recall": 0.46593406593406594,
+      "cost_crc": 117296975,
+      "rule_cost_crc": 147583880,
+      "savings_crc": 30286905
+    },
+    {
+      "k": 14,
+      "caught": 444,
+      "recall": 0.4879120879120879,
+      "cost_crc": 115344735,
+      "rule_cost_crc": 145619745,
+      "savings_crc": 30275010
+    },
+    {
+      "k": 15,
+      "caught": 462,
+      "recall": 0.5076923076923077,
+      "cost_crc": 113559935,
+      "rule_cost_crc": 143761105,
+      "savings_crc": 30201170
+    },
+    {
+      "k": 16,
+      "caught": 484,
+      "recall": 0.5318681318681319,
+      "cost_crc": 111420170,
+      "rule_cost_crc": 141434855,
+      "savings_crc": 30014685
+    },
+    {
+      "k": 17,
+      "caught": 502,
+      "recall": 0.5516483516483517,
+      "cost_crc": 109779085,
+      "rule_cost_crc": 140130405,
+      "savings_crc": 30351320
+    },
+    {
+      "k": 18,
+      "caught": 519,
+      "recall": 0.5703296703296703,
+      "cost_crc": 108315580,
+      "rule_cost_crc": 137831390,
+      "savings_crc": 29515810
+    },
+    {
+      "k": 19,
+      "caught": 534,
+      "recall": 0.5868131868131868,
+      "cost_crc": 107395800,
+      "rule_cost_crc": 136135705,
+      "savings_crc": 28739905
+    },
+    {
+      "k": 20,
+      "caught": 549,
+      "recall": 0.6032967032967033,
+      "cost_crc": 106325155,
+      "rule_cost_crc": 134271475,
+      "savings_crc": 27946320
+    },
+    {
+      "k": 21,
+      "caught": 567,
+      "recall": 0.6230769230769231,
+      "cost_crc": 104487965,
+      "rule_cost_crc": 131867420,
+      "savings_crc": 27379455
+    },
+    {
+      "k": 22,
+      "caught": 582,
+      "recall": 0.6395604395604395,
+      "cost_crc": 103009510,
+      "rule_cost_crc": 130102120,
+      "savings_crc": 27092610
+    },
+    {
+      "k": 23,
+      "caught": 590,
+      "recall": 0.6483516483516484,
+      "cost_crc": 102289345,
+      "rule_cost_crc": 129073920,
+      "savings_crc": 26784575
+    },
+    {
+      "k": 24,
+      "caught": 599,
+      "recall": 0.6582417582417582,
+      "cost_crc": 101307620,
+      "rule_cost_crc": 127922220,
+      "savings_crc": 26614600
+    },
+    {
+      "k": 25,
+      "caught": 610,
+      "recall": 0.6703296703296703,
+      "cost_crc": 100437435,
+      "rule_cost_crc": 126748420,
+      "savings_crc": 26310985
+    },
+    {
+      "k": 26,
+      "caught": 619,
+      "recall": 0.6802197802197802,
+      "cost_crc": 100033300,
+      "rule_cost_crc": 126101315,
+      "savings_crc": 26068015
+    },
+    {
+      "k": 27,
+      "caught": 627,
+      "recall": 0.689010989010989,
+      "cost_crc": 99275695,
+      "rule_cost_crc": 125009545,
+      "savings_crc": 25733850
+    },
+    {
+      "k": 28,
+      "caught": 632,
+      "recall": 0.6945054945054945,
+      "cost_crc": 98848615,
+      "rule_cost_crc": 123766845,
+      "savings_crc": 24918230
+    },
+    {
+      "k": 29,
+      "caught": 639,
+      "recall": 0.7021978021978021,
+      "cost_crc": 98321305,
+      "rule_cost_crc": 123049670,
+      "savings_crc": 24728365
+    },
+    {
+      "k": 30,
+      "caught": 645,
+      "recall": 0.7087912087912088,
+      "cost_crc": 97716775,
+      "rule_cost_crc": 122121505,
+      "savings_crc": 24404730
+    }
+  ],
+  "test": {
+    "start": "2025-10-14",
+    "end": "2025-12-31",
+    "days": 79,
+    "lots": 7900,
+    "rejections": 910
+  },
+  "assumptions": {
+    "capacity": 12,
+    "inspection_crc": 4000,
+    "recovery": 0.65,
+    "fixed_daily_crc": 12000
+  },
+  "ci_crc": [
+    25984626,
+    35724093
+  ],
+  "daily": [
+    {
+      "date": "2025-10-14",
+      "lots": 100,
+      "rejections": 6,
+      "caught": 3,
+      "rule_caught": 1,
+      "cost_crc": 903045,
+      "rule_cost_crc": 1118480,
+      "savings_crc": 215435
+    },
+    {
+      "date": "2025-10-15",
+      "lots": 100,
+      "rejections": 13,
+      "caught": 7,
+      "rule_caught": 4,
+      "cost_crc": 1514745,
+      "rule_cost_crc": 1916340,
+      "savings_crc": 401595
+    },
+    {
+      "date": "2025-10-16",
+      "lots": 100,
+      "rejections": 6,
+      "caught": 2,
+      "rule_caught": 2,
+      "cost_crc": 912360,
+      "rule_cost_crc": 955675,
+      "savings_crc": 43315
+    },
+    {
+      "date": "2025-10-17",
+      "lots": 100,
+      "rejections": 5,
+      "caught": 3,
+      "rule_caught": 0,
+      "cost_crc": 718320,
+      "rule_cost_crc": 1271300,
+      "savings_crc": 552980
+    },
+    {
+      "date": "2025-10-18",
+      "lots": 100,
+      "rejections": 10,
+      "caught": 7,
+      "rule_caught": 4,
+      "cost_crc": 1145020,
+      "rule_cost_crc": 1450155,
+      "savings_crc": 305135
+    },
+    {
+      "date": "2025-10-19",
+      "lots": 100,
+      "rejections": 7,
+      "caught": 3,
+      "rule_caught": 1,
+      "cost_crc": 1054550,
+      "rule_cost_crc": 1431445,
+      "savings_crc": 376895
+    },
+    {
+      "date": "2025-10-20",
+      "lots": 100,
+      "rejections": 10,
+      "caught": 5,
+      "rule_caught": 3,
+      "cost_crc": 1733545,
+      "rule_cost_crc": 2113365,
+      "savings_crc": 379820
+    },
+    {
+      "date": "2025-10-21",
+      "lots": 100,
+      "rejections": 13,
+      "caught": 4,
+      "rule_caught": 3,
+      "cost_crc": 2074335,
+      "rule_cost_crc": 2146445,
+      "savings_crc": 72110
+    },
+    {
+      "date": "2025-10-22",
+      "lots": 100,
+      "rejections": 10,
+      "caught": 4,
+      "rule_caught": 2,
+      "cost_crc": 1205505,
+      "rule_cost_crc": 1333060,
+      "savings_crc": 127555
+    },
+    {
+      "date": "2025-10-23",
+      "lots": 100,
+      "rejections": 7,
+      "caught": 4,
+      "rule_caught": 4,
+      "cost_crc": 811980,
+      "rule_cost_crc": 1011230,
+      "savings_crc": 199250
+    },
+    {
+      "date": "2025-10-24",
+      "lots": 100,
+      "rejections": 16,
+      "caught": 6,
+      "rule_caught": 4,
+      "cost_crc": 2015785,
+      "rule_cost_crc": 2344515,
+      "savings_crc": 328730
+    },
+    {
+      "date": "2025-10-25",
+      "lots": 100,
+      "rejections": 13,
+      "caught": 2,
+      "rule_caught": 1,
+      "cost_crc": 1861215,
+      "rule_cost_crc": 1889515,
+      "savings_crc": 28300
+    },
+    {
+      "date": "2025-10-26",
+      "lots": 100,
+      "rejections": 23,
+      "caught": 8,
+      "rule_caught": 3,
+      "cost_crc": 3211630,
+      "rule_cost_crc": 3835850,
+      "savings_crc": 624220
+    },
+    {
+      "date": "2025-10-27",
+      "lots": 100,
+      "rejections": 12,
+      "caught": 6,
+      "rule_caught": 2,
+      "cost_crc": 1318355,
+      "rule_cost_crc": 1811860,
+      "savings_crc": 493505
+    },
+    {
+      "date": "2025-10-28",
+      "lots": 100,
+      "rejections": 6,
+      "caught": 3,
+      "rule_caught": 3,
+      "cost_crc": 599180,
+      "rule_cost_crc": 553965,
+      "savings_crc": -45215
+    },
+    {
+      "date": "2025-10-29",
+      "lots": 100,
+      "rejections": 2,
+      "caught": 1,
+      "rule_caught": 1,
+      "cost_crc": 318780,
+      "rule_cost_crc": 306780,
+      "savings_crc": -12000
+    },
+    {
+      "date": "2025-10-30",
+      "lots": 100,
+      "rejections": 7,
+      "caught": 4,
+      "rule_caught": 3,
+      "cost_crc": 815320,
+      "rule_cost_crc": 934685,
+      "savings_crc": 119365
+    },
+    {
+      "date": "2025-10-31",
+      "lots": 100,
+      "rejections": 13,
+      "caught": 6,
+      "rule_caught": 2,
+      "cost_crc": 1972370,
+      "rule_cost_crc": 2687200,
+      "savings_crc": 714830
+    },
+    {
+      "date": "2025-11-01",
+      "lots": 100,
+      "rejections": 12,
+      "caught": 5,
+      "rule_caught": 3,
+      "cost_crc": 1590855,
+      "rule_cost_crc": 2083970,
+      "savings_crc": 493115
+    },
+    {
+      "date": "2025-11-02",
+      "lots": 100,
+      "rejections": 3,
+      "caught": 1,
+      "rule_caught": 0,
+      "cost_crc": 728880,
+      "rule_cost_crc": 876000,
+      "savings_crc": 147120
+    },
+    {
+      "date": "2025-11-03",
+      "lots": 100,
+      "rejections": 6,
+      "caught": 1,
+      "rule_caught": 1,
+      "cost_crc": 756495,
+      "rule_cost_crc": 771665,
+      "savings_crc": 15170
+    },
+    {
+      "date": "2025-11-04",
+      "lots": 100,
+      "rejections": 13,
+      "caught": 7,
+      "rule_caught": 5,
+      "cost_crc": 1413315,
+      "rule_cost_crc": 1704150,
+      "savings_crc": 290835
+    },
+    {
+      "date": "2025-11-05",
+      "lots": 100,
+      "rejections": 8,
+      "caught": 5,
+      "rule_caught": 5,
+      "cost_crc": 831455,
+      "rule_cost_crc": 877305,
+      "savings_crc": 45850
+    },
+    {
+      "date": "2025-11-06",
+      "lots": 100,
+      "rejections": 12,
+      "caught": 4,
+      "rule_caught": 3,
+      "cost_crc": 1683310,
+      "rule_cost_crc": 2029590,
+      "savings_crc": 346280
+    },
+    {
+      "date": "2025-11-07",
+      "lots": 100,
+      "rejections": 9,
+      "caught": 6,
+      "rule_caught": 2,
+      "cost_crc": 1317510,
+      "rule_cost_crc": 1838250,
+      "savings_crc": 520740
+    },
+    {
+      "date": "2025-11-08",
+      "lots": 100,
+      "rejections": 16,
+      "caught": 8,
+      "rule_caught": 4,
+      "cost_crc": 2076615,
+      "rule_cost_crc": 2698300,
+      "savings_crc": 621685
+    },
+    {
+      "date": "2025-11-09",
+      "lots": 100,
+      "rejections": 8,
+      "caught": 2,
+      "rule_caught": 1,
+      "cost_crc": 1101175,
+      "rule_cost_crc": 1297175,
+      "savings_crc": 196000
+    },
+    {
+      "date": "2025-11-10",
+      "lots": 100,
+      "rejections": 14,
+      "caught": 6,
+      "rule_caught": 5,
+      "cost_crc": 1602495,
+      "rule_cost_crc": 1603040,
+      "savings_crc": 545
+    },
+    {
+      "date": "2025-11-11",
+      "lots": 100,
+      "rejections": 18,
+      "caught": 10,
+      "rule_caught": 3,
+      "cost_crc": 1856095,
+      "rule_cost_crc": 2717370,
+      "savings_crc": 861275
+    },
+    {
+      "date": "2025-11-12",
+      "lots": 100,
+      "rejections": 19,
+      "caught": 8,
+      "rule_caught": 4,
+      "cost_crc": 2710790,
+      "rule_cost_crc": 3502190,
+      "savings_crc": 791400
+    },
+    {
+      "date": "2025-11-13",
+      "lots": 100,
+      "rejections": 6,
+      "caught": 2,
+      "rule_caught": 0,
+      "cost_crc": 959945,
+      "rule_cost_crc": 1234400,
+      "savings_crc": 274455
+    },
+    {
+      "date": "2025-11-14",
+      "lots": 100,
+      "rejections": 8,
+      "caught": 2,
+      "rule_caught": 0,
+      "cost_crc": 1112260,
+      "rule_cost_crc": 1336600,
+      "savings_crc": 224340
+    },
+    {
+      "date": "2025-11-15",
+      "lots": 100,
+      "rejections": 12,
+      "caught": 8,
+      "rule_caught": 5,
+      "cost_crc": 1240050,
+      "rule_cost_crc": 1739990,
+      "savings_crc": 499940
+    },
+    {
+      "date": "2025-11-16",
+      "lots": 100,
+      "rejections": 13,
+      "caught": 5,
+      "rule_caught": 2,
+      "cost_crc": 1841475,
+      "rule_cost_crc": 2115475,
+      "savings_crc": 274000
+    },
+    {
+      "date": "2025-11-17",
+      "lots": 100,
+      "rejections": 7,
+      "caught": 1,
+      "rule_caught": 1,
+      "cost_crc": 1074865,
+      "rule_cost_crc": 1128580,
+      "savings_crc": 53715
+    },
+    {
+      "date": "2025-11-18",
+      "lots": 100,
+      "rejections": 14,
+      "caught": 5,
+      "rule_caught": 3,
+      "cost_crc": 2329340,
+      "rule_cost_crc": 2582085,
+      "savings_crc": 252745
+    },
+    {
+      "date": "2025-11-19",
+      "lots": 100,
+      "rejections": 11,
+      "caught": 7,
+      "rule_caught": 2,
+      "cost_crc": 1155610,
+      "rule_cost_crc": 1996410,
+      "savings_crc": 840800
+    },
+    {
+      "date": "2025-11-20",
+      "lots": 100,
+      "rejections": 18,
+      "caught": 6,
+      "rule_caught": 3,
+      "cost_crc": 2069740,
+      "rule_cost_crc": 2958640,
+      "savings_crc": 888900
+    },
+    {
+      "date": "2025-11-21",
+      "lots": 100,
+      "rejections": 11,
+      "caught": 6,
+      "rule_caught": 3,
+      "cost_crc": 1426320,
+      "rule_cost_crc": 2007250,
+      "savings_crc": 580930
+    },
+    {
+      "date": "2025-11-22",
+      "lots": 100,
+      "rejections": 18,
+      "caught": 6,
+      "rule_caught": 5,
+      "cost_crc": 2897535,
+      "rule_cost_crc": 3046930,
+      "savings_crc": 149395
+    },
+    {
+      "date": "2025-11-23",
+      "lots": 100,
+      "rejections": 4,
+      "caught": 1,
+      "rule_caught": 1,
+      "cost_crc": 578005,
+      "rule_cost_crc": 593890,
+      "savings_crc": 15885
+    },
+    {
+      "date": "2025-11-24",
+      "lots": 100,
+      "rejections": 10,
+      "caught": 5,
+      "rule_caught": 5,
+      "cost_crc": 1293585,
+      "rule_cost_crc": 1283860,
+      "savings_crc": -9725
+    },
+    {
+      "date": "2025-11-25",
+      "lots": 100,
+      "rejections": 5,
+      "caught": 4,
+      "rule_caught": 2,
+      "cost_crc": 616535,
+      "rule_cost_crc": 818450,
+      "savings_crc": 201915
+    },
+    {
+      "date": "2025-11-26",
+      "lots": 100,
+      "rejections": 10,
+      "caught": 7,
+      "rule_caught": 3,
+      "cost_crc": 1176010,
+      "rule_cost_crc": 1991460,
+      "savings_crc": 815450
+    },
+    {
+      "date": "2025-11-27",
+      "lots": 100,
+      "rejections": 14,
+      "caught": 8,
+      "rule_caught": 2,
+      "cost_crc": 1626900,
+      "rule_cost_crc": 2596335,
+      "savings_crc": 969435
+    },
+    {
+      "date": "2025-11-28",
+      "lots": 100,
+      "rejections": 4,
+      "caught": 3,
+      "rule_caught": 1,
+      "cost_crc": 484530,
+      "rule_cost_crc": 676630,
+      "savings_crc": 192100
+    },
+    {
+      "date": "2025-11-29",
+      "lots": 100,
+      "rejections": 17,
+      "caught": 9,
+      "rule_caught": 2,
+      "cost_crc": 1808195,
+      "rule_cost_crc": 2541940,
+      "savings_crc": 733745
+    },
+    {
+      "date": "2025-11-30",
+      "lots": 100,
+      "rejections": 17,
+      "caught": 9,
+      "rule_caught": 5,
+      "cost_crc": 2033615,
+      "rule_cost_crc": 2662905,
+      "savings_crc": 629290
+    },
+    {
+      "date": "2025-12-01",
+      "lots": 100,
+      "rejections": 10,
+      "caught": 2,
+      "rule_caught": 1,
+      "cost_crc": 1090615,
+      "rule_cost_crc": 1191650,
+      "savings_crc": 101035
+    },
+    {
+      "date": "2025-12-02",
+      "lots": 100,
+      "rejections": 11,
+      "caught": 4,
+      "rule_caught": 1,
+      "cost_crc": 1715105,
+      "rule_cost_crc": 2420185,
+      "savings_crc": 705080
+    },
+    {
+      "date": "2025-12-03",
+      "lots": 100,
+      "rejections": 11,
+      "caught": 5,
+      "rule_caught": 2,
+      "cost_crc": 1523405,
+      "rule_cost_crc": 1970890,
+      "savings_crc": 447485
+    },
+    {
+      "date": "2025-12-04",
+      "lots": 100,
+      "rejections": 6,
+      "caught": 1,
+      "rule_caught": 0,
+      "cost_crc": 886490,
+      "rule_cost_crc": 975500,
+      "savings_crc": 89010
+    },
+    {
+      "date": "2025-12-05",
+      "lots": 100,
+      "rejections": 11,
+      "caught": 6,
+      "rule_caught": 2,
+      "cost_crc": 958260,
+      "rule_cost_crc": 1272885,
+      "savings_crc": 314625
+    },
+    {
+      "date": "2025-12-06",
+      "lots": 100,
+      "rejections": 10,
+      "caught": 4,
+      "rule_caught": 3,
+      "cost_crc": 1203250,
+      "rule_cost_crc": 1544655,
+      "savings_crc": 341405
+    },
+    {
+      "date": "2025-12-07",
+      "lots": 100,
+      "rejections": 14,
+      "caught": 6,
+      "rule_caught": 2,
+      "cost_crc": 2008545,
+      "rule_cost_crc": 2464935,
+      "savings_crc": 456390
+    },
+    {
+      "date": "2025-12-08",
+      "lots": 100,
+      "rejections": 7,
+      "caught": 4,
+      "rule_caught": 0,
+      "cost_crc": 823490,
+      "rule_cost_crc": 1370100,
+      "savings_crc": 546610
+    },
+    {
+      "date": "2025-12-09",
+      "lots": 100,
+      "rejections": 17,
+      "caught": 7,
+      "rule_caught": 4,
+      "cost_crc": 2316070,
+      "rule_cost_crc": 2815945,
+      "savings_crc": 499875
+    },
+    {
+      "date": "2025-12-10",
+      "lots": 100,
+      "rejections": 9,
+      "caught": 4,
+      "rule_caught": 0,
+      "cost_crc": 1087445,
+      "rule_cost_crc": 1593300,
+      "savings_crc": 505855
+    },
+    {
+      "date": "2025-12-11",
+      "lots": 100,
+      "rejections": 3,
+      "caught": 2,
+      "rule_caught": 1,
+      "cost_crc": 417925,
+      "rule_cost_crc": 487630,
+      "savings_crc": 69705
+    },
+    {
+      "date": "2025-12-12",
+      "lots": 100,
+      "rejections": 10,
+      "caught": 3,
+      "rule_caught": 2,
+      "cost_crc": 1356600,
+      "rule_cost_crc": 1621825,
+      "savings_crc": 265225
+    },
+    {
+      "date": "2025-12-13",
+      "lots": 100,
+      "rejections": 21,
+      "caught": 7,
+      "rule_caught": 3,
+      "cost_crc": 2485070,
+      "rule_cost_crc": 2866320,
+      "savings_crc": 381250
+    },
+    {
+      "date": "2025-12-14",
+      "lots": 100,
+      "rejections": 27,
+      "caught": 11,
+      "rule_caught": 3,
+      "cost_crc": 3720880,
+      "rule_cost_crc": 5245870,
+      "savings_crc": 1524990
+    },
+    {
+      "date": "2025-12-15",
+      "lots": 100,
+      "rejections": 11,
+      "caught": 6,
+      "rule_caught": 1,
+      "cost_crc": 1632245,
+      "rule_cost_crc": 2292215,
+      "savings_crc": 659970
+    },
+    {
+      "date": "2025-12-16",
+      "lots": 100,
+      "rejections": 15,
+      "caught": 4,
+      "rule_caught": 5,
+      "cost_crc": 2845400,
+      "rule_cost_crc": 2926090,
+      "savings_crc": 80690
+    },
+    {
+      "date": "2025-12-17",
+      "lots": 100,
+      "rejections": 22,
+      "caught": 10,
+      "rule_caught": 7,
+      "cost_crc": 3068145,
+      "rule_cost_crc": 3845960,
+      "savings_crc": 777815
+    },
+    {
+      "date": "2025-12-18",
+      "lots": 100,
+      "rejections": 10,
+      "caught": 6,
+      "rule_caught": 3,
+      "cost_crc": 1235055,
+      "rule_cost_crc": 1566255,
+      "savings_crc": 331200
+    },
+    {
+      "date": "2025-12-19",
+      "lots": 100,
+      "rejections": 18,
+      "caught": 7,
+      "rule_caught": 2,
+      "cost_crc": 1886300,
+      "rule_cost_crc": 2770910,
+      "savings_crc": 884610
+    },
+    {
+      "date": "2025-12-20",
+      "lots": 100,
+      "rejections": 12,
+      "caught": 7,
+      "rule_caught": 4,
+      "cost_crc": 1314215,
+      "rule_cost_crc": 1581780,
+      "savings_crc": 267565
+    },
+    {
+      "date": "2025-12-21",
+      "lots": 100,
+      "rejections": 11,
+      "caught": 2,
+      "rule_caught": 2,
+      "cost_crc": 1780815,
+      "rule_cost_crc": 1754580,
+      "savings_crc": -26235
+    },
+    {
+      "date": "2025-12-22",
+      "lots": 100,
+      "rejections": 15,
+      "caught": 8,
+      "rule_caught": 3,
+      "cost_crc": 1805580,
+      "rule_cost_crc": 2662760,
+      "savings_crc": 857180
+    },
+    {
+      "date": "2025-12-23",
+      "lots": 100,
+      "rejections": 21,
+      "caught": 8,
+      "rule_caught": 6,
+      "cost_crc": 2909170,
+      "rule_cost_crc": 3636935,
+      "savings_crc": 727765
+    },
+    {
+      "date": "2025-12-24",
+      "lots": 100,
+      "rejections": 19,
+      "caught": 9,
+      "rule_caught": 7,
+      "cost_crc": 2229445,
+      "rule_cost_crc": 2345885,
+      "savings_crc": 116440
+    },
+    {
+      "date": "2025-12-25",
+      "lots": 100,
+      "rejections": 9,
+      "caught": 6,
+      "rule_caught": 3,
+      "cost_crc": 1206350,
+      "rule_cost_crc": 1872235,
+      "savings_crc": 665885
+    },
+    {
+      "date": "2025-12-26",
+      "lots": 100,
+      "rejections": 13,
+      "caught": 6,
+      "rule_caught": 2,
+      "cost_crc": 1743275,
+      "rule_cost_crc": 2120885,
+      "savings_crc": 377610
+    },
+    {
+      "date": "2025-12-27",
+      "lots": 100,
+      "rejections": 9,
+      "caught": 6,
+      "rule_caught": 2,
+      "cost_crc": 1028625,
+      "rule_cost_crc": 1656810,
+      "savings_crc": 628185
+    },
+    {
+      "date": "2025-12-28",
+      "lots": 100,
+      "rejections": 8,
+      "caught": 2,
+      "rule_caught": 2,
+      "cost_crc": 1242515,
+      "rule_cost_crc": 1329185,
+      "savings_crc": 86670
+    },
+    {
+      "date": "2025-12-29",
+      "lots": 100,
+      "rejections": 11,
+      "caught": 6,
+      "rule_caught": 2,
+      "cost_crc": 1112085,
+      "rule_cost_crc": 1832700,
+      "savings_crc": 720615
+    },
+    {
+      "date": "2025-12-30",
+      "lots": 100,
+      "rejections": 11,
+      "caught": 3,
+      "rule_caught": 4,
+      "cost_crc": 1801210,
+      "rule_cost_crc": 1572630,
+      "savings_crc": -228580
+    },
+    {
+      "date": "2025-12-31",
+      "lots": 100,
+      "rejections": 12,
+      "caught": 9,
+      "rule_caught": 4,
+      "cost_crc": 964585,
+      "rule_cost_crc": 1622475,
+      "savings_crc": 657890
+    }
+  ],
+  "queue": [
+    {
+      "lot": "VN-36413",
+      "hub": "Alajuela",
+      "risk": 0.5436476706829056,
+      "value_crc": 245600,
+      "benefit_crc": 82788,
+      "rank": 1,
+      "selected": true
+    },
+    {
+      "lot": "VN-36428",
+      "hub": "Alajuela",
+      "risk": 0.5034133406899873,
+      "value_crc": 255300,
+      "benefit_crc": 79539,
+      "rank": 2,
+      "selected": true
+    },
+    {
+      "lot": "VN-36469",
+      "hub": "Cartago",
+      "risk": 0.6448068822635614,
+      "value_crc": 191300,
+      "benefit_crc": 76179,
+      "rank": 3,
+      "selected": true
+    },
+    {
+      "lot": "VN-36438",
+      "hub": "Cartago",
+      "risk": 0.656367941831107,
+      "value_crc": 177000,
+      "benefit_crc": 71515,
+      "rank": 4,
+      "selected": true
+    },
+    {
+      "lot": "VN-36448",
+      "hub": "Alajuela",
+      "risk": 0.7542509590343257,
+      "value_crc": 146400,
+      "benefit_crc": 67775,
+      "rank": 5,
+      "selected": true
+    },
+    {
+      "lot": "VN-36471",
+      "hub": "Cartago",
+      "risk": 0.5244678268347894,
+      "value_crc": 192000,
+      "benefit_crc": 61454,
+      "rank": 6,
+      "selected": true
+    },
+    {
+      "lot": "VN-36401",
+      "hub": "Cartago",
+      "risk": 0.4462092638247622,
+      "value_crc": 195300,
+      "benefit_crc": 52644,
+      "rank": 7,
+      "selected": true
+    },
+    {
+      "lot": "VN-36442",
+      "hub": "Heredia",
+      "risk": 0.2657272429683974,
+      "value_crc": 323900,
+      "benefit_crc": 51945,
+      "rank": 8,
+      "selected": true
+    },
+    {
+      "lot": "VN-36487",
+      "hub": "Cartago",
+      "risk": 0.2855251929709993,
+      "value_crc": 297600,
+      "benefit_crc": 51232,
+      "rank": 9,
+      "selected": true
+    },
+    {
+      "lot": "VN-36427",
+      "hub": "Alajuela",
+      "risk": 0.31720632603577403,
+      "value_crc": 255400,
+      "benefit_crc": 48659,
+      "rank": 10,
+      "selected": true
+    },
+    {
+      "lot": "VN-36435",
+      "hub": "Cartago",
+      "risk": 0.416322331143292,
+      "value_crc": 161200,
+      "benefit_crc": 39622,
+      "rank": 11,
+      "selected": true
+    },
+    {
+      "lot": "VN-36494",
+      "hub": "Alajuela",
+      "risk": 0.5386327308741602,
+      "value_crc": 114600,
+      "benefit_crc": 36123,
+      "rank": 12,
+      "selected": true
+    },
+    {
+      "lot": "VN-36406",
+      "hub": "Cartago",
+      "risk": 0.33888690396523874,
+      "value_crc": 173900,
+      "benefit_crc": 34306,
+      "rank": 13,
+      "selected": false
+    },
+    {
+      "lot": "VN-36489",
+      "hub": "Heredia",
+      "risk": 0.4378581510681798,
+      "value_crc": 116000,
+      "benefit_crc": 29015,
+      "rank": 14,
+      "selected": false
+    },
+    {
+      "lot": "VN-36424",
+      "hub": "Alajuela",
+      "risk": 0.16111163061199038,
+      "value_crc": 312300,
+      "benefit_crc": 28705,
+      "rank": 15,
+      "selected": false
+    },
+    {
+      "lot": "VN-36464",
+      "hub": "Heredia",
+      "risk": 0.11164693664603627,
+      "value_crc": 433900,
+      "benefit_crc": 27488,
+      "rank": 16,
+      "selected": false
+    },
+    {
+      "lot": "VN-36445",
+      "hub": "Heredia",
+      "risk": 0.18263149154017352,
+      "value_crc": 212700,
+      "benefit_crc": 21250,
+      "rank": 17,
+      "selected": false
+    },
+    {
+      "lot": "VN-36457",
+      "hub": "Cartago",
+      "risk": 0.5739950995758046,
+      "value_crc": 61100,
+      "benefit_crc": 18796,
+      "rank": 18,
+      "selected": false
+    },
+    {
+      "lot": "VN-36432",
+      "hub": "Alajuela",
+      "risk": 0.3328206971518956,
+      "value_crc": 101100,
+      "benefit_crc": 17871,
+      "rank": 19,
+      "selected": false
+    },
+    {
+      "lot": "VN-36431",
+      "hub": "Heredia",
+      "risk": 0.16579726229202046,
+      "value_crc": 186800,
+      "benefit_crc": 16131,
+      "rank": 20,
+      "selected": false
+    },
+    {
+      "lot": "VN-36493",
+      "hub": "Alajuela",
+      "risk": 0.15396718366388626,
+      "value_crc": 195300,
+      "benefit_crc": 15545,
+      "rank": 21,
+      "selected": false
+    },
+    {
+      "lot": "VN-36455",
+      "hub": "Heredia",
+      "risk": 0.2001810801925436,
+      "value_crc": 130700,
+      "benefit_crc": 13006,
+      "rank": 22,
+      "selected": false
+    },
+    {
+      "lot": "VN-36462",
+      "hub": "Cartago",
+      "risk": 0.08900482700567197,
+      "value_crc": 256200,
+      "benefit_crc": 10822,
+      "rank": 23,
+      "selected": false
+    },
+    {
+      "lot": "VN-36454",
+      "hub": "Cartago",
+      "risk": 0.24854145953698928,
+      "value_crc": 83200,
+      "benefit_crc": 9441,
+      "rank": 24,
+      "selected": false
+    },
+    {
+      "lot": "VN-36436",
+      "hub": "Heredia",
+      "risk": 0.06585822359850121,
+      "value_crc": 309600,
+      "benefit_crc": 9253,
+      "rank": 25,
+      "selected": false
+    },
+    {
+      "lot": "VN-36480",
+      "hub": "Heredia",
+      "risk": 0.056236662338189275,
+      "value_crc": 353100,
+      "benefit_crc": 8907,
+      "rank": 26,
+      "selected": false
+    },
+    {
+      "lot": "VN-36412",
+      "hub": "Alajuela",
+      "risk": 0.05546512704340009,
+      "value_crc": 353400,
+      "benefit_crc": 8741,
+      "rank": 27,
+      "selected": false
+    },
+    {
+      "lot": "VN-36484",
+      "hub": "Alajuela",
+      "risk": 0.03296122316135389,
+      "value_crc": 550000,
+      "benefit_crc": 7784,
+      "rank": 28,
+      "selected": false
+    },
+    {
+      "lot": "VN-36429",
+      "hub": "Cartago",
+      "risk": 0.0723970211812599,
+      "value_crc": 227600,
+      "benefit_crc": 6710,
+      "rank": 29,
+      "selected": false
+    },
+    {
+      "lot": "VN-36446",
+      "hub": "Alajuela",
+      "risk": 0.05145206021635238,
+      "value_crc": 309100,
+      "benefit_crc": 6337,
+      "rank": 30,
+      "selected": false
+    }
+  ],
+  "curve": [
+    {
+      "recall": 1.0,
+      "precision": 0.11518987341772152
+    },
+    {
+      "recall": 0.9989010989010989,
+      "precision": 0.1158256880733945
+    },
+    {
+      "recall": 0.9978021978021978,
+      "precision": 0.11646998460749101
+    },
+    {
+      "recall": 0.9967032967032967,
+      "precision": 0.11715319039008008
+    },
+    {
+      "recall": 0.9967032967032967,
+      "precision": 0.11794538361508453
+    },
+    {
+      "recall": 0.9945054945054945,
+      "precision": 0.11850202959277203
+    },
+    {
+      "recall": 0.9945054945054945,
+      "precision": 0.11933016877637131
+    },
+    {
+      "recall": 0.9901098901098901,
+      "precision": 0.11962294211364843
+    },
+    {
+      "recall": 0.9901098901098901,
+      "precision": 0.12045454545454545
+    },
+    {
+      "recall": 0.989010989010989,
+      "precision": 0.12117948027467348
+    },
+    {
+      "recall": 0.987912087912088,
+      "precision": 0.12194791101465002
+    },
+    {
+      "recall": 0.9857142857142858,
+      "precision": 0.12255772646536411
+    },
+    {
+      "recall": 0.9835164835164835,
+      "precision": 0.1232103524229075
+    },
+    {
+      "recall": 0.9824175824175824,
+      "precision": 0.12396006655574043
+    },
+    {
+      "recall": 0.9802197802197802,
+      "precision": 0.12465064281721633
+    },
+    {
+      "recall": 0.9791208791208791,
+      "precision": 0.12542229729729729
+    },
+    {
+      "recall": 0.9791208791208791,
+      "precision": 0.12636505460218408
+    },
+    {
+      "recall": 0.9769230769230769,
+      "precision": 0.1270362960845956
+    },
+    {
+      "recall": 0.9769230769230769,
+      "precision": 0.12800575953923687
+    },
+    {
+      "recall": 0.9747252747252747,
+      "precision": 0.1287746806039489
+    },
+    {
+      "recall": 0.9736263736263736,
+      "precision": 0.1296269202633504
+    },
+    {
+      "recall": 0.9714285714285714,
+      "precision": 0.13038348082595871
+    },
+    {
+      "recall": 0.9703296703296703,
+      "precision": 0.13126207819235916
+    },
+    {
+      "recall": 0.9681318681318681,
+      "precision": 0.13206415829710688
+    },
+    {
+      "recall": 0.9648351648351648,
+      "precision": 0.13266847990329406
+    },
+    {
+      "recall": 0.9615384615384616,
+      "precision": 0.13330286410725167
+    },
+    {
+      "recall": 0.9604395604395605,
+      "precision": 0.1343168895036115
+    },
+    {
+      "recall": 0.9593406593406594,
+      "precision": 0.1353278561463339
+    },
+    {
+      "recall": 0.9571428571428572,
+      "precision": 0.13615757386274815
+    },
+    {
+      "recall": 0.9527472527472527,
+      "precision": 0.13666456494325346
+    },
+    {
+      "recall": 0.9494505494505494,
+      "precision": 0.13731722822631914
+    },
+    {
+      "recall": 0.9472527472527472,
+      "precision": 0.13818531580634819
+    },
+    {
+      "recall": 0.9428571428571428,
+      "precision": 0.1387227162489895
+    },
+    {
+      "recall": 0.9417582417582417,
+      "precision": 0.1398042414355628
+    },
+    {
+      "recall": 0.9395604395604396,
+      "precision": 0.14074074074074075
+    },
+    {
+      "recall": 0.9362637362637363,
+      "precision": 0.14150473343298456
+    },
+    {
+      "recall": 0.9318681318681319,
+      "precision": 0.14206734796448317
+    },
+    {
+      "recall": 0.9318681318681319,
+      "precision": 0.1433643279797126
+    },
+    {
+      "recall": 0.9263736263736264,
+      "precision": 0.1438566552901024
+    },
+    {
+      "recall": 0.9241758241758242,
+      "precision": 0.14482521095229894
+    },
+    {
+      "recall": 0.9197802197802197,
+      "precision": 0.14548930992525638
+    },
+    {
+      "recall": 0.9186813186813186,
+      "precision": 0.14669240217582033
+    },
+    {
+      "recall": 0.9186813186813186,
+      "precision": 0.14804320878342483
+    },
+    {
+      "recall": 0.9153846153846154,
+      "precision": 0.1489095459420808
+    },
+    {
+      "recall": 0.9131868131868132,
+      "precision": 0.14994586791771924
+    },
+    {
+      "recall": 0.9120879120879121,
+      "precision": 0.15123906705539358
+    },
+    {
+      "recall": 0.9098901098901099,
+      "precision": 0.15234590616375346
+    },
+    {
+      "recall": 0.9076923076923077,
+      "precision": 0.15353159851301115
+    },
+    {
+      "recall": 0.9032967032967033,
+      "precision": 0.15427927927927929
+    },
+    {
+      "recall": 0.9010989010989011,
+      "precision": 0.155420773313116
+    },
+    {
+      "recall": 0.8967032967032967,
+      "precision": 0.15629189810381153
+    },
+    {
+      "recall": 0.8945054945054945,
+      "precision": 0.1575687185443283
+    },
+    {
+      "recall": 0.8923076923076924,
+      "precision": 0.15877982010168165
+    },
+    {
+      "recall": 0.8901098901098901,
+      "precision": 0.16001580403002766
+    },
+    {
+      "recall": 0.8868131868131868,
+      "precision": 0.16107784431137726
+    },
+    {
+      "recall": 0.8846153846153846,
+      "precision": 0.1623966108533387
+    },
+    {
+      "recall": 0.8846153846153846,
+      "precision": 0.16411824668705402
+    },
+    {
+      "recall": 0.8791208791208791,
+      "precision": 0.16488046166529266
+    },
+    {
+      "recall": 0.8769230769230769,
+      "precision": 0.16625
+    },
+    {
+      "recall": 0.8747252747252747,
+      "precision": 0.16764953664700927
+    },
+    {
+      "recall": 0.8736263736263736,
+      "precision": 0.16929301533219762
+    },
+    {
+      "recall": 0.8714285714285714,
+      "precision": 0.1707579672695952
+    },
+    {
+      "recall": 0.8703296703296703,
+      "precision": 0.17247386759581881
+    },
+    {
+      "recall": 0.8692307692307693,
+      "precision": 0.17422907488986783
+    },
+    {
+      "recall": 0.8670329670329671,
+      "precision": 0.17580213903743316
+    },
+    {
+      "recall": 0.8648351648351649,
+      "precision": 0.17741208295761948
+    },
+    {
+      "recall": 0.8648351648351649,
+      "precision": 0.17951642335766424
+    },
+    {
+      "recall": 0.8637362637362638,
+      "precision": 0.18148233664280766
+    },
+    {
+      "recall": 0.8571428571428571,
+      "precision": 0.18228558074316428
+    },
+    {
+      "recall": 0.8516483516483516,
+      "precision": 0.1833885470894463
+    },
+    {
+      "recall": 0.8483516483516483,
+      "precision": 0.1849544801149976
+    },
+    {
+      "recall": 0.8461538461538461,
+      "precision": 0.18680252304706454
+    },
+    {
+      "recall": 0.843956043956044,
+      "precision": 0.18874416318505777
+    },
+    {
+      "recall": 0.8428571428571429,
+      "precision": 0.19093851132686085
+    },
+    {
+      "recall": 0.8395604395604396,
+      "precision": 0.1927346115035318
+    },
+    {
+      "recall": 0.8373626373626374,
+      "precision": 0.19483508054206086
+    },
+    {
+      "recall": 0.8351648351648352,
+      "precision": 0.19694221300855144
+    },
+    {
+      "recall": 0.832967032967033,
+      "precision": 0.19910690832676647
+    },
+    {
+      "recall": 0.8285714285714286,
+      "precision": 0.20090594191313615
+    },
+    {
+      "recall": 0.8252747252747252,
+      "precision": 0.2029181302350716
+    },
+    {
+      "recall": 0.8219780219780219,
+      "precision": 0.20498766785420663
+    },
+    {
+      "recall": 0.8197802197802198,
+      "precision": 0.2073950514317487
+    },
+    {
+      "recall": 0.8131868131868132,
+      "precision": 0.208803611738149
+    },
+    {
+      "recall": 0.8087912087912088,
+      "precision": 0.21076746849942726
+    },
+    {
+      "recall": 0.8032967032967033,
+      "precision": 0.21256179121837743
+    },
+    {
+      "recall": 0.7967032967032966,
+      "precision": 0.2140537348686153
+    },
+    {
+      "recall": 0.7945054945054945,
+      "precision": 0.21685662867426514
+    },
+    {
+      "recall": 0.7912087912087912,
+      "precision": 0.21937842778793418
+    },
+    {
+      "recall": 0.7868131868131868,
+      "precision": 0.221671826625387
+    },
+    {
+      "recall": 0.7835164835164835,
+      "precision": 0.22435494021397104
+    },
+    {
+      "recall": 0.7769230769230769,
+      "precision": 0.22616762635956494
+    },
+    {
+      "recall": 0.7769230769230769,
+      "precision": 0.22999349381912818
+    },
+    {
+      "recall": 0.7747252747252747,
+      "precision": 0.2333664349553128
+    },
+    {
+      "recall": 0.7714285714285715,
+      "precision": 0.23644324688447288
+    },
+    {
+      "recall": 0.7670329670329671,
+      "precision": 0.2392869386355845
+    },
+    {
+      "recall": 0.7637362637362637,
+      "precision": 0.2425828970331588
+    },
+    {
+      "recall": 0.7626373626373626,
+      "precision": 0.24671169569854248
+    },
+    {
+      "recall": 0.7571428571428571,
+      "precision": 0.24954726548352046
+    },
+    {
+      "recall": 0.7538461538461538,
+      "precision": 0.2532299741602067
+    },
+    {
+      "recall": 0.7516483516483516,
+      "precision": 0.2574331953330824
+    },
+    {
+      "recall": 0.7483516483516484,
+      "precision": 0.26152073732718895
+    },
+    {
+      "recall": 0.7417582417582418,
+      "precision": 0.2644984326018809
+    },
+    {
+      "recall": 0.734065934065934,
+      "precision": 0.26730692276910767
+    },
+    {
+      "recall": 0.7318681318681318,
+      "precision": 0.2721700040866367
+    },
+    {
+      "recall": 0.7241758241758242,
+      "precision": 0.27515657620041756
+    },
+    {
+      "recall": 0.7208791208791209,
+      "precision": 0.2799829278702518
+    },
+    {
+      "recall": 0.7164835164835165,
+      "precision": 0.2845918812745526
+    },
+    {
+      "recall": 0.710989010989011,
+      "precision": 0.28896828941491737
+    },
+    {
+      "recall": 0.7065934065934066,
+      "precision": 0.2940100594421582
+    },
+    {
+      "recall": 0.7054945054945055,
+      "precision": 0.30084348641049674
+    },
+    {
+      "recall": 0.7021978021978021,
+      "precision": 0.3069164265129683
+    },
+    {
+      "recall": 0.6967032967032967,
+      "precision": 0.31231527093596056
+    },
+    {
+      "recall": 0.6923076923076923,
+      "precision": 0.3185035389282103
+    },
+    {
+      "recall": 0.6857142857142857,
+      "precision": 0.32415584415584414
+    },
+    {
+      "recall": 0.6824175824175824,
+      "precision": 0.33155365723438335
+    },
+    {
+      "recall": 0.6780219780219781,
+      "precision": 0.33882482152663373
+    },
+    {
+      "recall": 0.6725274725274726,
+      "precision": 0.34595816845675526
+    },
+    {
+      "recall": 0.6648351648351648,
+      "precision": 0.3523587652882935
+    },
+    {
+      "recall": 0.6571428571428571,
+      "precision": 0.35915915915915914
+    },
+    {
+      "recall": 0.6505494505494506,
+      "precision": 0.3670179789212647
+    },
+    {
+      "recall": 0.643956043956044,
+      "precision": 0.37540038436899426
+    },
+    {
+      "recall": 0.6351648351648351,
+      "precision": 0.38303512259774686
+    },
+    {
+      "recall": 0.6263736263736264,
+      "precision": 0.39121482498284144
+    },
+    {
+      "recall": 0.6197802197802198,
+      "precision": 0.401423487544484
+    },
+    {
+      "recall": 0.6131868131868132,
+      "precision": 0.4124168514412417
+    },
+    {
+      "recall": 0.6076923076923076,
+      "precision": 0.4250576479631053
+    },
+    {
+      "recall": 0.5989010989010989,
+      "precision": 0.4363490792634107
+    },
+    {
+      "recall": 0.589010989010989,
+      "precision": 0.4477861319966583
+    },
+    {
+      "recall": 0.578021978021978,
+      "precision": 0.45938864628820963
+    },
+    {
+      "recall": 0.5703296703296703,
+      "precision": 0.47483989021043
+    },
+    {
+      "recall": 0.5527472527472528,
+      "precision": 0.48318924111431316
+    },
+    {
+      "recall": 0.5340659340659341,
+      "precision": 0.4914054600606673
+    },
+    {
+      "recall": 0.5164835164835165,
+      "precision": 0.5016008537886874
+    },
+    {
+      "recall": 0.4967032967032967,
+      "precision": 0.5107344632768361
+    },
+    {
+      "recall": 0.47912087912087914,
+      "precision": 0.5234093637454982
+    },
+    {
+      "recall": 0.45714285714285713,
+      "precision": 0.5326504481434059
+    },
+    {
+      "recall": 0.432967032967033,
+      "precision": 0.5404663923182441
+    },
+    {
+      "recall": 0.41318681318681316,
+      "precision": 0.5553914327917282
+    },
+    {
+      "recall": 0.3868131868131868,
+      "precision": 0.5632
+    },
+    {
+      "recall": 0.367032967032967,
+      "precision": 0.5828970331588132
+    },
+    {
+      "recall": 0.33516483516483514,
+      "precision": 0.5854126679462572
+    },
+    {
+      "recall": 0.3098901098901099,
+      "precision": 0.6012793176972282
+    },
+    {
+      "recall": 0.2813186813186813,
+      "precision": 0.6139088729016786
+    },
+    {
+      "recall": 0.2549450549450549,
+      "precision": 0.6356164383561644
+    },
+    {
+      "recall": 0.2153846153846154,
+      "precision": 0.6261980830670927
+    },
+    {
+      "recall": 0.18681318681318682,
+      "precision": 0.6513409961685823
+    },
+    {
+      "recall": 0.15384615384615385,
+      "precision": 0.6698564593301436
+    },
+    {
+      "recall": 0.12747252747252746,
+      "precision": 0.7388535031847133
+    },
+    {
+      "recall": 0.08901098901098901,
+      "precision": 0.7714285714285715
+    },
+    {
+      "recall": 0.051648351648351645,
+      "precision": 0.8867924528301887
+    },
+    {
+      "recall": 0.0,
+      "precision": 1.0
+    }
+  ]
+}

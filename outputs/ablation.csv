@@ -1,0 +1,5 @@
+model,ranking,inspections,caught,cost_crc,savings_crc
+logistic,risk,948,406,126141100,23513580
+logistic,value,948,373,121518755,28135925
+boost,risk,948,434,123586730,26067950
+boost,value,948,406,118977710,30676970

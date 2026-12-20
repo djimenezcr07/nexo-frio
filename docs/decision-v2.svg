@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 535" role="img" aria-labelledby="title desc">
+  <title id="title">Nexo Frío: dos salidas para cada lote</title>
+  <desc id="desc">El manifiesto y las lecturas llegan al control de calidad. Un registro incompleto, duplicado o desfasado va a revisión manual con motivo. Los lotes válidos siguen a la cola de prioridad; más tarde se evalúan con resultados simulados, sin intervenir en controles obligatorios.</desc>
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l9 4.5L0 9z" fill="#477087"/></marker>
+  </defs>
+  <rect width="1050" height="535" rx="26" fill="#edf6f7"/>
+  <text x="44" y="54" fill="#0b6458" font-family="system-ui,sans-serif" font-size="15" font-weight="700" letter-spacing="2">FLUJO DE DECISIÓN · CASO FICTICIO</text>
+  <text x="44" y="97" fill="#152f43" font-family="system-ui,sans-serif" font-size="35" font-weight="700">Dos salidas. Ninguna libera un lote.</text>
+  <g stroke="#477087" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M270 237h43"/><path d="M559 233h40q20 0 20-20v-29q0-20 20-20h37"/>
+    <path d="M559 248h40q20 0 20 20v52q0 20 20 20h37"/>
+    <path d="M837 396v34"/><path d="M997 215h19v221q0 20-20 20h-19"/>
+  </g>
+  <g font-family="system-ui,sans-serif">
+    <rect x="44" y="180" width="226" height="120" rx="17" fill="#fff"/>
+    <text x="64" y="212" fill="#0b6458" font-size="14" font-weight="700">01 · RECIBIR</text>
+    <text x="64" y="245" fill="#152f43" font-size="22" font-weight="700">Datos del lote</text>
+    <text x="64" y="273" fill="#43586b" font-size="16">Manifiesto y sensores</text>
+    <rect x="314" y="180" width="246" height="120" rx="17" fill="#183c51"/>
+    <text x="337" y="212" fill="#9ee9d8" font-size="14" font-weight="700">02 · VALIDAR</text>
+    <text x="337" y="245" fill="#fff" font-size="22" font-weight="700">Control de datos</text>
+    <text x="337" y="273" fill="#dfedf3" font-size="16">Lecturas al corte, por lote</text>
+    <rect x="677" y="120" width="320" height="115" rx="17" fill="#fff3db" stroke="#e8c58c"/>
+    <text x="699" y="151" fill="#8b4517" font-size="14" font-weight="700">REQUIERE ATENCIÓN</text>
+    <text x="699" y="180" fill="#57381e" font-size="22" font-weight="700">Revisión manual</text>
+    <text x="699" y="206" fill="#6e4d31" font-size="16">Guardar lote, sede y motivo</text>
+    <rect x="677" y="281" width="320" height="115" rx="17" fill="#d1f2e9" stroke="#a9dfd2"/>
+    <text x="699" y="312" fill="#0b6458" font-size="14" font-weight="700">DATOS VÁLIDOS</text>
+    <text x="699" y="341" fill="#154d46" font-size="22" font-weight="700">Cola de prioridad</text>
+    <text x="699" y="367" fill="#2b594f" font-size="16">Riesgo, valor y cupo disponible</text>
+    <rect x="677" y="431" width="320" height="57" rx="15" fill="#fff"/>
+    <text x="701" y="466" fill="#183c51" font-size="18" font-weight="700">Bitácora y evaluación posterior</text>
+    <text x="44" y="458" fill="#43586b" font-size="16">Se conservan el proceso oficial y los controles obligatorios.</text>
+    <text x="44" y="485" fill="#43586b" font-size="16">Los rechazos simulados llegan después; no alimentan la prioridad.</text>
+  </g>
+</svg>

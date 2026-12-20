@@ -1,0 +1,23 @@
+[
+  {
+    "seed": 101,
+    "test_lots": 7900,
+    "rule_caught": 229,
+    "boost_caught": 401,
+    "savings_crc": 29369690
+  },
+  {
+    "seed": 202,
+    "test_lots": 7900,
+    "rule_caught": 235,
+    "boost_caught": 418,
+    "savings_crc": 27707120
+  },
+  {
+    "seed": 303,
+    "test_lots": 7900,
+    "rule_caught": 231,
+    "boost_caught": 424,
+    "savings_crc": 30889975
+  }
+]
