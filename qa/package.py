@@ -10,7 +10,7 @@ args=p.parse_args()
 root=Path(__file__).resolve().parents[1]
 paper=args.paper.resolve()
 assert paper.parent==root/'paper' and paper.suffix=='.pdf' and paper.stat().st_size>15_000
-ship=['.github','README.md','CHANGELOG.md','.gitignore','Makefile','requirements.txt','requirements-review.txt','src','sql','data','outputs','web','docs','paper','tests','tests_web','qa']
+ship=['.github','README.md','README.es.md','CHANGELOG.md','.gitignore','Makefile','requirements.txt','requirements-review.txt','src','sql','data','outputs','web','docs','paper','tests','tests_web','qa']
 omit={'.git','__pycache__','.venv','.build','.pytest_cache','tmps','delivery','previews'}
 temporary={'.pyc','.sqlite','.sqlite3','.aux','.blg','.log','.out','.fls','.synctex.gz','.fdb_latexmk','.bbl'}
 paths=[]
